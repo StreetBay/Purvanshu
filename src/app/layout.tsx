@@ -46,6 +46,9 @@ export const metadata: Metadata = {
   },
 };
 
+import ThemeRegistry from '@/components/ThemeRegistry';
+import Navbar from '@/components/Navbar';
+
 export default function RootLayout({
   children,
 }: {
@@ -54,7 +57,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        {children}
+        <ThemeRegistry>
+          <Navbar />
+          {children}
+        </ThemeRegistry>
       </body>
     </html>
   );
