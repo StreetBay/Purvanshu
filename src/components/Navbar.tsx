@@ -67,7 +67,7 @@ export default function Navbar() {
               href="/"
               sx={{
                 flexGrow: 1,
-                display: { xs: 'none', sm: 'block' },
+                display: 'block',
                 fontWeight: 800,
                 color: 'primary.main',
                 textDecoration: 'none',
