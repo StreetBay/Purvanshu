@@ -1,18 +1,53 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import ThemeRegistry from '@/components/ThemeRegistry';
+import Navbar from '@/components/Navbar';
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://purvanshukamdar.dev'),
   title: {
-    default: 'Purvanshu Kamdar | UI Architect & Frontend Specialist',
-    template: '%s | Purvanshu Kamdar'
+    default: 'Purvanshu Kamdar | Senior UI Architect & Frontend Lead | React · Angular',
+    template: '%s | Purvanshu Kamdar – UI Architect'
   },
-  description: 'Expert UI/Frontend Architect with 12+ years experience delivering scalable web applications, driving UI transformations, and leading high-performing teams for global enterprises.',
-  keywords: ['UI Architect', 'Frontend Specialist', 'React Expert', 'Angular Developer', 'Frontend Lead', 'Purvanshu Kamdar', 'Web Development', 'UI Transformation'],
+  description:
+    'Purvanshu Kamdar – Senior UI Architect & Frontend Lead with 12+ years building enterprise-grade web apps for Citibank, Morgan Stanley & TCS. Expert in React, Angular, TypeScript, design systems, and AI-augmented development. Available for senior architect, lead developer, and principal engineer roles.',
+  keywords: [
+    // Name searches
+    'Purvanshu Kamdar', 'Purvanshu', 'Kamdar UI developer',
+    // Role-based SEO (all variants)
+    'UI Architect', 'Frontend Architect', 'Senior UI Architect', 'Principal UI Architect',
+    'UI Lead', 'Frontend Lead', 'Senior Frontend Lead', 'Senior UI Lead',
+    'UI Developer', 'Frontend Developer', 'Senior Frontend Developer', 'Senior UI Developer',
+    'UI Engineer', 'Frontend Engineer', 'Senior Frontend Engineer', 'Senior UI Engineer',
+    'React Architect', 'Angular Architect', 'React Lead', 'Angular Lead',
+    'Senior React Developer', 'Senior Angular Developer',
+    'Frontend Principal Engineer', 'UI Principal Engineer',
+    'Full Stack Architect', 'JavaScript Architect', 'TypeScript Architect',
+    // Technology specific
+    'React Expert', 'Angular Expert', 'TypeScript Expert', 'Next.js Developer',
+    'Design System Architect', 'Micro-frontend Architect', 'Component Library Expert',
+    // Domain expertise
+    'BFSI UI Developer', 'Fintech Frontend Developer', 'Banking UI Architect',
+    'Finance UI Lead', 'Capital Markets Frontend', 'Telecom UI Developer',
+    // Leadership
+    'Tech Lead Frontend', 'Engineering Manager Frontend', 'UI Team Lead',
+    'Frontend Mentor', 'Agile UI Lead', 'Scrum Frontend Lead',
+    // AI & modern tooling
+    'GitHub Copilot Expert', 'AI-augmented Development', 'GenAI Developer',
+    // Certifications & tools
+    'Ag-Grid Expert', 'RxJS Expert', 'WebSocket Frontend', 'CI/CD Frontend',
+    // Location + role (international reach)
+    'India UI Architect', 'Remote Frontend Lead', 'Remote UI Architect',
+    'Ahmedabad UI Developer', 'Mumbai UI Architect',
+  ],
   authors: [{ name: 'Purvanshu Kamdar', url: 'https://linkedin.com/in/purvanshu' }],
   creator: 'Purvanshu Kamdar',
+  publisher: 'Purvanshu Kamdar',
+  category: 'technology',
   robots: {
     index: true,
     follow: true,
+    nocache: false,
     googleBot: {
       index: true,
       follow: true,
@@ -24,30 +59,36 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://purvanshukamdar.dev', // Replace with your actual domain
-    title: 'Purvanshu Kamdar | UI Architect & Frontend Specialist',
-    description: 'Transforming complex business requirements into intuitive, high-performance web applications. 12+ years experience in Finance, Telecom, and Government domains.',
-    siteName: 'Purvanshu Kamdar Portfolio',
+    url: 'https://purvanshukamdar.dev',
+    title: 'Purvanshu Kamdar | Senior UI Architect & Frontend Lead',
+    description:
+      '12+ years crafting enterprise UI at Citi, Morgan Stanley & TCS. React · Angular · TypeScript · Design Systems · AI-powered Development. Open to senior architect and lead roles.',
+    siteName: 'Purvanshu Kamdar – UI Architect Portfolio',
     images: [
       {
-        url: 'https://purvanshukamdar.dev/og-image.jpg', // Placeholder for actual image
+        url: 'https://purvanshukamdar.dev/og-image.jpg',
         width: 1200,
         height: 630,
-        alt: 'Purvanshu Kamdar - UI/Frontend Specialist',
+        alt: 'Purvanshu Kamdar – Senior UI Architect & Frontend Lead',
+        type: 'image/jpeg',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Purvanshu Kamdar | UI Architect & Frontend Specialist',
-    description: 'Expert UI/Frontend Architect with 12+ years experience delivering scalable web applications.',
-    creator: '@purvanshu', // Replace if you have a handle
+    title: 'Purvanshu Kamdar | Senior UI Architect & Frontend Lead',
+    description: '12+ years crafting enterprise UI at Citi, Morgan Stanley & TCS. React · Angular · AI Dev. Open to senior architect roles.',
+    creator: '@purvanshukamdar',
     images: ['https://purvanshukamdar.dev/og-image.jpg'],
   },
+  alternates: {
+    canonical: 'https://purvanshukamdar.dev',
+  },
+  other: {
+    'google-site-verification': 'YOUR_GSV_TOKEN',
+    'theme-color': '#6750A4',
+  },
 };
-
-import ThemeRegistry from '@/components/ThemeRegistry';
-import Navbar from '@/components/Navbar';
 
 export default function RootLayout({
   children,
@@ -55,7 +96,47 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <meta name="format-detection" content="telephone=no" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'Person',
+              name: 'Purvanshu Kamdar',
+              url: 'https://purvanshukamdar.dev',
+              jobTitle: ['Senior UI Architect', 'Frontend Lead', 'AVP UI at Citicorp'],
+              description:
+                'Senior UI Architect and Frontend Lead with 12+ years of enterprise experience in Banking, Telecom, and Government sectors. Expert in React, Angular, TypeScript, and AI-augmented development.',
+              sameAs: ['https://linkedin.com/in/purvanshu'],
+              knowsAbout: [
+                'React', 'Angular', 'TypeScript', 'JavaScript', 'UI Architecture',
+                'Design Systems', 'Micro-frontends', 'Agile Leadership', 'CI/CD',
+                'Frontend Performance Optimization', 'Generative AI', 'WebSockets',
+              ],
+              alumniOf: {
+                '@type': 'CollegeOrUniversity',
+                name: 'Nirma University',
+                sameAs: 'https://www.nirmauni.ac.in',
+              },
+              worksFor: {
+                '@type': 'Organization',
+                name: 'Citicorp Services India Pvt Ltd',
+              },
+              hasOccupation: {
+                '@type': 'Occupation',
+                name: 'Senior UI Architect',
+                occupationLocation: { '@type': 'Country', name: 'India' },
+                skills: 'React, Angular, TypeScript, UI Architecture, Team Leadership',
+              },
+            }),
+          }}
+        />
+      </head>
       <body>
         <ThemeRegistry>
           <Navbar />
