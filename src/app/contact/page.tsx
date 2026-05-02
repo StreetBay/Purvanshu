@@ -25,31 +25,11 @@ export default function Contact() {
             <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
                 <Box sx={{ display: 'flex', p: 1.5, bgcolor: 'rgba(26, 54, 93, 0.05)', borderRadius: 2, color: 'primary.main' }}>
-                  <EmailIcon />
-                </Box>
-                <Box>
-                  <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600, textTransform: 'uppercase' }}>Email</Typography>
-                  <Typography variant="body1" sx={{ fontWeight: 500 }}><a href="mailto:purvanshu.kamdar@gmail.com" style={{ textDecoration: 'none', color: 'inherit' }}>purvanshu.kamdar@gmail.com</a></Typography>
-                </Box>
-              </Box>
-
-              <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
-                <Box sx={{ display: 'flex', p: 1.5, bgcolor: 'rgba(26, 54, 93, 0.05)', borderRadius: 2, color: 'primary.main' }}>
                   <LinkedInIcon />
                 </Box>
                 <Box>
                   <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600, textTransform: 'uppercase' }}>LinkedIn</Typography>
                   <Typography variant="body1" sx={{ fontWeight: 500 }}><a href="https://linkedin.com/in/purvanshu" target="_blank" rel="noreferrer" style={{ textDecoration: 'none', color: 'inherit' }}>linkedin.com/in/purvanshu</a></Typography>
-                </Box>
-              </Box>
-
-              <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
-                <Box sx={{ display: 'flex', p: 1.5, bgcolor: 'rgba(26, 54, 93, 0.05)', borderRadius: 2, color: 'primary.main' }}>
-                  <PhoneIcon />
-                </Box>
-                <Box>
-                  <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600, textTransform: 'uppercase' }}>Phone</Typography>
-                  <Typography variant="body1" sx={{ fontWeight: 500 }}>+91 8140479484</Typography>
                 </Box>
               </Box>
             </Box>
@@ -79,7 +59,7 @@ export default function Contact() {
                       Send Message
                     </Button>
                     <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 2, textAlign: 'center' }}>
-                      * Note: This form is a UI demonstration. For immediate response, please use email or LinkedIn.
+                      * Note: This form is a UI demonstration. For an immediate response, please connect with me on LinkedIn.
                     </Typography>
                   </Grid>
                 </Grid>
