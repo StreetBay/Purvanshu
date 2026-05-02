@@ -3,6 +3,6 @@ export const dynamic = 'force-static';
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [{ userAgent: '*', allow: '/' }],
-    sitemap: 'https://purvanshukamdar.dev/sitemap.xml',
+    sitemap: 'https://streetbay.github.io/Purvanshu/sitemap.xml',
   };
 }

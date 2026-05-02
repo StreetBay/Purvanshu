@@ -4,7 +4,7 @@ import ThemeRegistry from '@/components/ThemeRegistry';
 import Navbar from '@/components/Navbar';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://purvanshukamdar.dev'),
+  metadataBase: new URL('https://streetbay.github.io/Purvanshu'),
   title: {
     default: 'Purvanshu Kamdar | Senior UI Architect & Frontend Lead | React · Angular',
     template: '%s | Purvanshu Kamdar – UI Architect'
@@ -59,14 +59,14 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://purvanshukamdar.dev',
+    url: 'https://streetbay.github.io/Purvanshu',
     title: 'Purvanshu Kamdar | Senior UI Architect & Frontend Lead',
     description:
       '12+ years crafting enterprise UI at Citi, Morgan Stanley & TCS. React · Angular · TypeScript · Design Systems · AI-powered Development. Open to senior architect and lead roles.',
     siteName: 'Purvanshu Kamdar – UI Architect Portfolio',
     images: [
       {
-        url: 'https://purvanshukamdar.dev/og-image.jpg',
+        url: 'https://streetbay.github.io/Purvanshu/og-image.jpg',
         width: 1200,
         height: 630,
         alt: 'Purvanshu Kamdar – Senior UI Architect & Frontend Lead',
@@ -79,10 +79,10 @@ export const metadata: Metadata = {
     title: 'Purvanshu Kamdar | Senior UI Architect & Frontend Lead',
     description: '12+ years crafting enterprise UI at Citi, Morgan Stanley & TCS. React · Angular · AI Dev. Open to senior architect roles.',
     creator: '@purvanshukamdar',
-    images: ['https://purvanshukamdar.dev/og-image.jpg'],
+    images: ['https://streetbay.github.io/Purvanshu/og-image.jpg'],
   },
   alternates: {
-    canonical: 'https://purvanshukamdar.dev',
+    canonical: 'https://streetbay.github.io/Purvanshu',
   },
   other: {
     'google-site-verification': 'YOUR_GSV_TOKEN',
@@ -108,7 +108,7 @@ export default function RootLayout({
               '@context': 'https://schema.org',
               '@type': 'Person',
               name: 'Purvanshu Kamdar',
-              url: 'https://purvanshukamdar.dev',
+              url: 'https://streetbay.github.io/Purvanshu',
               jobTitle: ['Senior UI Architect', 'Frontend Lead', 'AVP UI at Citicorp'],
               description:
                 'Senior UI Architect and Frontend Lead with 12+ years of enterprise experience in Banking, Telecom, and Government sectors. Expert in React, Angular, TypeScript, and AI-augmented development.',
