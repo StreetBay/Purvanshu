@@ -10,16 +10,16 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
 const navItems = [
-  { name: 'Home',        path: '/' },
-  { name: 'Experience',  path: '/experience' },
-  { name: 'Case Studies',path: '/projects' },
-  { name: 'Connect',     path: '/contact' },
+  { name: 'Home', path: '/' },
+  { name: 'Experience', path: '/experience' },
+  { name: 'Case Studies', path: '/projects' },
+  { name: 'Connect', path: '/contact' },
 ];
 
 function HideOnScroll({ children }: { children: React.ReactElement }) {
   const trigger = useScrollTrigger({ threshold: 60 });
   const [mounted, setMounted] = useState(false);
-  
+
   useEffect(() => {
     setMounted(true);
   }, []);
@@ -266,14 +266,14 @@ export default function Navbar() {
                 </Box>
                 <Box
                   sx={{
-                    display: { xs: 'none', sm: 'block' },
+                    display: { sm: 'block' },
                     fontFamily: '"Fira Code", monospace',
                     fontSize: '0.72rem',
                     color: 'rgba(242,242,255,0.35)',
                     letterSpacing: '0.04em',
                   }}
                 >
-                  /portfolio
+                  /purvanshu_kamdar
                 </Box>
               </Box>
 
