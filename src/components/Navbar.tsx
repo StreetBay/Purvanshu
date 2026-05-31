@@ -2,9 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import {
-  AppBar, Toolbar, Typography, Button, IconButton,
-  Box, Drawer, List, ListItem, ListItemButton, ListItemText,
-  Container, useScrollTrigger, Slide
+  AppBar, Toolbar, IconButton, Box, Drawer, Container, useScrollTrigger, Slide
 } from '@mui/material';
 import MenuIcon from '@mui/icons-material/Menu';
 import CloseIcon from '@mui/icons-material/Close';
@@ -12,16 +10,22 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
 const navItems = [
-  { name: 'Home', path: '/' },
-  { name: 'Experience', path: '/experience' },
-  { name: 'Case Studies', path: '/projects' },
-  { name: 'Connect', path: '/contact' },
+  { name: 'Home',        path: '/' },
+  { name: 'Experience',  path: '/experience' },
+  { name: 'Case Studies',path: '/projects' },
+  { name: 'Connect',     path: '/contact' },
 ];
 
 function HideOnScroll({ children }: { children: React.ReactElement }) {
-  const trigger = useScrollTrigger({ threshold: 50 });
+  const trigger = useScrollTrigger({ threshold: 60 });
+  const [mounted, setMounted] = useState(false);
+  
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   return (
-    <Slide appear={false} direction="down" in={!trigger}>
+    <Slide appear={false} direction="down" in={mounted ? !trigger : true}>
       {children}
     </Slide>
   );
@@ -33,97 +37,157 @@ export default function Navbar() {
   const pathname = usePathname();
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener('scroll', handleScroll);
+    const handleScroll = () => setScrolled(window.scrollY > 30);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const handleDrawerToggle = () => setMobileOpen((prev) => !prev);
 
+  /* ── MOBILE DRAWER ── */
   const drawer = (
     <Box
       sx={{
         height: '100%',
-        background: 'rgba(13,13,26,0.98)',
-        backdropFilter: 'blur(20px)',
         display: 'flex',
         flexDirection: 'column',
-        pt: 2,
+        pt: 3,
+        pb: 4,
       }}
     >
-      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', px: 3, pb: 4 }}>
-        <Typography
+      {/* Drawer header */}
+      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', px: 3, mb: 5 }}>
+        {/* Logo */}
+        <Box
           component={Link}
           href="/"
           onClick={handleDrawerToggle}
           sx={{
-            fontFamily: '"JetBrains Mono", monospace',
-            fontWeight: 700,
-            fontSize: '1.1rem',
-            background: 'linear-gradient(135deg, #6750A4, #B388FF)',
-            WebkitBackgroundClip: 'text',
-            WebkitTextFillColor: 'transparent',
-            backgroundClip: 'text',
+            display: 'flex',
+            alignItems: 'center',
+            gap: 1.5,
             textDecoration: 'none',
           }}
         >
-          {'<PK />'}
-        </Typography>
-        <IconButton onClick={handleDrawerToggle} sx={{ color: '#B388FF' }}>
+          <Box
+            sx={{
+              width: 36,
+              height: 36,
+              borderRadius: '8px',
+              background: 'linear-gradient(135deg, #FF4D6D, #FF8E53)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              fontFamily: '"Clash Display", sans-serif',
+              fontWeight: 700,
+              fontSize: '0.95rem',
+              color: '#fff',
+              flexShrink: 0,
+            }}
+          >
+            PK
+          </Box>
+          <Box
+            sx={{
+              fontFamily: '"Fira Code", monospace',
+              fontSize: '0.78rem',
+              color: 'rgba(242,242,255,0.4)',
+              letterSpacing: '0.05em',
+            }}
+          >
+            /portfolio
+          </Box>
+        </Box>
+        <IconButton
+          onClick={handleDrawerToggle}
+          aria-label="Close navigation menu"
+          sx={{ color: '#7F8CAD', '&:hover': { color: '#FF4D6D' }, transition: 'color 0.18s ease' }}
+        >
           <CloseIcon />
         </IconButton>
       </Box>
-      <List sx={{ px: 2 }}>
-        {navItems.map((item) => {
+
+      {/* Nav links */}
+      <Box sx={{ px: 3, display: 'flex', flexDirection: 'column', gap: 0 }}>
+        {navItems.map((item, i) => {
           const isActive = pathname === item.path;
           return (
-            <ListItem key={item.name} disablePadding sx={{ mb: 1 }}>
-              <ListItemButton
-                component={Link}
-                href={item.path}
-                onClick={handleDrawerToggle}
-                sx={{
-                  borderRadius: '12px',
-                  py: 1.5,
-                  background: isActive ? 'rgba(103,80,164,0.15)' : 'transparent',
-                  border: isActive ? '1px solid rgba(103,80,164,0.4)' : '1px solid transparent',
-                  transition: 'all 0.2s ease',
-                  '&:hover': {
-                    background: 'rgba(103,80,164,0.1)',
-                    border: '1px solid rgba(103,80,164,0.3)',
-                  },
-                }}
-              >
-                <ListItemText
-                  primary={
-                    <Typography
-                      sx={{
-                        fontFamily: '"Space Grotesk", sans-serif',
-                        fontWeight: isActive ? 700 : 500,
-                        color: isActive ? '#B388FF' : '#938F99',
-                        fontSize: '1.05rem',
-                      }}
-                    >
-                      {item.name}
-                    </Typography>
-                  }
+            <Box
+              key={item.name}
+              component={Link}
+              href={item.path}
+              onClick={handleDrawerToggle}
+              aria-label={`Navigate to ${item.name}`}
+              sx={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: 2,
+                py: 2.5,
+                borderBottom: '1px solid rgba(255,255,255,0.05)',
+                textDecoration: 'none',
+                color: isActive ? '#FF4D6D' : '#7F8CAD',
+                fontFamily: '"Clash Display", sans-serif',
+                fontWeight: 600,
+                fontSize: '1.5rem',
+                letterSpacing: '-0.01em',
+                transition: 'color 0.18s ease',
+                '&:hover': { color: '#F2F2FF' },
+                '&:last-child': { borderBottom: 'none' },
+                animation: `navItemIn 0.4s cubic-bezier(0.16,1,0.3,1) ${i * 0.05}s both`,
+              }}
+            >
+              {isActive && (
+                <Box
+                  component="span"
+                  sx={{
+                    width: 6,
+                    height: 6,
+                    borderRadius: '50%',
+                    background: '#FF4D6D',
+                    boxShadow: '0 0 8px #FF4D6D',
+                    flexShrink: 0,
+                  }}
                 />
-              </ListItemButton>
-            </ListItem>
+              )}
+              {item.name}
+            </Box>
           );
         })}
-      </List>
-      <Box sx={{ mt: 'auto', px: 3, pb: 4 }}>
-        <Button
+      </Box>
+
+      {/* CTA */}
+      <Box sx={{ mt: 'auto', px: 3 }}>
+        <Box
           component={Link}
           href="/contact"
           onClick={handleDrawerToggle}
-          variant="contained"
-          fullWidth
-          sx={{ borderRadius: '12px', py: 1.5 }}
+          aria-label="Contact Purvanshu"
+          sx={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: 1.5,
+            py: 1.5,
+            px: 3,
+            borderRadius: '10px',
+            background: 'linear-gradient(135deg, #FF4D6D, #FF8E53)',
+            color: '#fff',
+            fontFamily: '"Satoshi", sans-serif',
+            fontWeight: 600,
+            fontSize: '0.95rem',
+            textDecoration: 'none',
+            boxShadow: '0 4px 20px rgba(255,77,109,0.35)',
+            transition: 'all 0.18s ease',
+            '&:hover': {
+              boxShadow: '0 8px 32px rgba(255,77,109,0.5)',
+              transform: 'translateY(-1px)',
+            },
+          }}
         >
-          Open to Work 🚀
-        </Button>
+          <Box className="status-dot" />
+          Open to Work
+        </Box>
       </Box>
     </Box>
   );
@@ -135,118 +199,142 @@ export default function Navbar() {
           component="nav"
           elevation={0}
           sx={{
-            background: scrolled
-              ? 'rgba(13,13,26,0.95)'
-              : 'rgba(13,13,26,0.7)',
+            background: scrolled ? 'rgba(6,6,15,0.92)' : 'rgba(6,6,15,0.6)',
             backdropFilter: 'blur(20px)',
+            WebkitBackdropFilter: 'blur(20px)',
             borderBottom: scrolled
-              ? '1px solid rgba(103,80,164,0.3)'
-              : '1px solid rgba(103,80,164,0.1)',
+              ? '1px solid rgba(255,255,255,0.08)'
+              : '1px solid rgba(255,255,255,0.04)',
             transition: 'all 0.4s ease',
-            boxShadow: scrolled ? '0 4px 30px rgba(103,80,164,0.15)' : 'none',
+            boxShadow: scrolled ? '0 1px 40px rgba(0,0,0,0.5)' : 'none',
           }}
         >
           <Container maxWidth="lg">
-            <Toolbar disableGutters sx={{ height: 72 }}>
-              {/* Mobile menu icon */}
+            <Toolbar disableGutters sx={{ height: 70, gap: 3 }}>
+              {/* Mobile menu */}
               <IconButton
                 color="inherit"
-                aria-label="open navigation menu"
+                aria-label="Open navigation menu"
                 edge="start"
                 onClick={handleDrawerToggle}
-                sx={{ mr: 2, display: { sm: 'none' }, color: '#B388FF' }}
+                sx={{
+                  display: { sm: 'none' },
+                  color: '#7F8CAD',
+                  '&:hover': { color: '#FF4D6D' },
+                  transition: 'color 0.18s ease',
+                }}
               >
                 <MenuIcon />
               </IconButton>
 
               {/* Logo */}
-              <Typography
-                variant="h6"
+              <Box
                 component={Link}
                 href="/"
+                aria-label="Purvanshu Kamdar — Home"
                 sx={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 1.5,
                   flexGrow: 1,
-                  fontFamily: '"JetBrains Mono", monospace',
-                  fontWeight: 700,
-                  fontSize: '1.15rem',
-                  background: 'linear-gradient(135deg, #6750A4, #B388FF)',
-                  WebkitBackgroundClip: 'text',
-                  WebkitTextFillColor: 'transparent',
-                  backgroundClip: 'text',
                   textDecoration: 'none',
-                  letterSpacing: '-0.5px',
-                  '&:hover': { opacity: 0.8 },
-                  transition: 'opacity 0.2s ease',
+                  '&:hover .logo-box': {
+                    boxShadow: '0 0 16px rgba(255,77,109,0.5)',
+                    transform: 'rotate(-4deg) scale(1.05)',
+                  },
                 }}
               >
-                {'<PK />'}
-              </Typography>
+                <Box
+                  className="logo-box"
+                  sx={{
+                    width: 34,
+                    height: 34,
+                    borderRadius: '8px',
+                    background: 'linear-gradient(135deg, #FF4D6D, #FF8E53)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    fontFamily: '"Clash Display", sans-serif',
+                    fontWeight: 700,
+                    fontSize: '0.88rem',
+                    color: '#fff',
+                    flexShrink: 0,
+                    transition: 'all 0.25s cubic-bezier(0.34,1.56,0.64,1)',
+                  }}
+                >
+                  PK
+                </Box>
+                <Box
+                  sx={{
+                    display: { xs: 'none', sm: 'block' },
+                    fontFamily: '"Fira Code", monospace',
+                    fontSize: '0.72rem',
+                    color: 'rgba(242,242,255,0.35)',
+                    letterSpacing: '0.04em',
+                  }}
+                >
+                  /portfolio
+                </Box>
+              </Box>
 
               {/* Desktop nav */}
-              <Box sx={{ display: { xs: 'none', sm: 'flex' }, gap: 0.5, alignItems: 'center' }}>
+              <Box sx={{ display: { xs: 'none', sm: 'flex' }, alignItems: 'center', gap: 3 }}>
                 {navItems.map((item) => {
                   const isActive = pathname === item.path;
                   return (
-                    <Button
+                    <Box
                       key={item.name}
                       component={Link}
                       href={item.path}
                       aria-label={`Navigate to ${item.name}`}
-                      sx={{
-                        color: isActive ? '#B388FF' : '#938F99',
-                        fontWeight: isActive ? 700 : 500,
-                        px: 2,
-                        py: 1,
-                        fontSize: '0.92rem',
-                        fontFamily: '"Space Grotesk", sans-serif',
-                        position: 'relative',
-                        overflow: 'visible',
-                        borderRadius: '10px',
-                        '&:hover': {
-                          color: '#D7B8FF',
-                          background: 'rgba(103,80,164,0.1)',
-                        },
-                        transition: 'all 0.2s ease',
-                      }}
+                      className={`nav-link${isActive ? ' active' : ''}`}
+                      sx={{ textDecoration: 'none' }}
                     >
                       {item.name}
-                      {isActive && (
-                        <Box
-                          sx={{
-                            position: 'absolute',
-                            bottom: 2,
-                            left: '50%',
-                            transform: 'translateX(-50%)',
-                            width: '60%',
-                            height: '2px',
-                            background: 'linear-gradient(135deg, #6750A4, #B388FF)',
-                            borderRadius: '2px',
-                            boxShadow: '0 0 8px rgba(179,136,255,0.6)',
-                          }}
-                        />
-                      )}
-                    </Button>
+                    </Box>
                   );
                 })}
-                <Button
+
+                {/* CTA button */}
+                <Box
                   component={Link}
                   href="/contact"
-                  variant="contained"
-                  size="small"
-                  aria-label="Open to work - contact Purvanshu"
-                  sx={{ ml: 2, px: 3, py: 1, fontSize: '0.85rem' }}
+                  aria-label="Open to work — contact Purvanshu"
+                  sx={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 1,
+                    px: 2.5,
+                    py: 1,
+                    borderRadius: '8px',
+                    background: 'linear-gradient(135deg, #FF4D6D, #FF8E53)',
+                    color: '#fff',
+                    fontFamily: '"Satoshi", sans-serif',
+                    fontWeight: 600,
+                    fontSize: '0.82rem',
+                    textDecoration: 'none',
+                    boxShadow: '0 4px 16px rgba(255,77,109,0.3)',
+                    transition: 'all 0.18s ease',
+                    whiteSpace: 'nowrap',
+                    '&:hover': {
+                      boxShadow: '0 6px 24px rgba(255,77,109,0.5)',
+                      transform: 'translateY(-1px)',
+                    },
+                  }}
                 >
-                  Open to Work 🚀
-                </Button>
+                  <Box className="status-dot" sx={{ width: '6px !important', height: '6px !important' }} />
+                  Open to Work
+                </Box>
               </Box>
             </Toolbar>
           </Container>
         </AppBar>
       </HideOnScroll>
-      {/* Spacer */}
-      <Box sx={{ height: 72 }} />
 
-      {/* Mobile Drawer */}
+      {/* Toolbar spacer */}
+      <Box sx={{ height: 70 }} />
+
+      {/* Mobile drawer */}
       <Drawer
         variant="temporary"
         open={mobileOpen}
@@ -256,7 +344,8 @@ export default function Navbar() {
           display: { xs: 'block', sm: 'none' },
           '& .MuiDrawer-paper': {
             boxSizing: 'border-box',
-            width: 300,
+            width: '85vw',
+            maxWidth: 360,
             border: 'none',
           },
         }}

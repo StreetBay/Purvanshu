@@ -2,9 +2,11 @@ import type { Metadata } from 'next';
 import './globals.css';
 import ThemeRegistry from '@/components/ThemeRegistry';
 import Navbar from '@/components/Navbar';
+import InstallPrompt from '@/components/InstallPrompt';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://streetbay.github.io/Purvanshu'),
+  manifest: '/Purvanshu/manifest.webmanifest',
   title: {
     default: 'Purvanshu Kamdar | Senior UI Architect & Frontend Lead | React · Angular',
     template: '%s | Purvanshu Kamdar – UI Architect'
@@ -100,6 +102,15 @@ export default function RootLayout({
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="preconnect" href="https://api.fontshare.com" />
+        <link
+          href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&f[]=satoshi@300,400,500,700&display=swap"
+          rel="stylesheet"
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&display=swap"
+          rel="stylesheet"
+        />
         <meta name="format-detection" content="telephone=no" />
         <script
           type="application/ld+json"
@@ -140,6 +151,7 @@ export default function RootLayout({
       <body>
         <ThemeRegistry>
           <Navbar />
+          <InstallPrompt />
           {children}
         </ThemeRegistry>
       </body>

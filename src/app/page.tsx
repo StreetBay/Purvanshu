@@ -1,6 +1,6 @@
 "use client";
 
-import { Box, Container, Typography, Button, Grid, Chip } from '@mui/material';
+import { Box, Container, Typography, Grid } from '@mui/material';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 import Link from 'next/link';
@@ -17,26 +17,72 @@ const roles = [
 
 const stats = [
   { value: '12+', label: 'Years Experience', sub: 'Enterprise UI' },
-  { value: '3', label: 'Global Enterprises', sub: 'Citi · TCS · STL' },
+  { value: '3',   label: 'Global Enterprises', sub: 'Citi · TCS · STL' },
   { value: '30+', label: 'Modules Delivered', sub: 'Zero-downtime' },
-  { value: '3×', label: 'Award Winner', sub: 'Excellence Awards' },
+  { value: '3×',  label: 'Award Winner', sub: 'Excellence Awards' },
 ];
 
 const techStack = [
-  { name: 'React', color: '#61DAFB' },
-  { name: 'Angular', color: '#DD0031' },
-  { name: 'TypeScript', color: '#3178C6' },
-  { name: 'Next.js', color: '#ffffff' },
-  { name: 'RxJS', color: '#B7178C' },
-  { name: 'Ag-Grid', color: '#FF7043' },
-  { name: 'Node.js', color: '#68A063' },
-  { name: 'WebSockets', color: '#B388FF' },
-  { name: 'Vitest', color: '#6E9F18' },
-  { name: 'Docker', color: '#2496ED' },
-  { name: 'Jenkins', color: '#D33833' },
-  { name: 'GitHub Copilot', color: '#B388FF' },
+  { name: 'React',          color: '#61DAFB' },
+  { name: 'Angular',        color: '#DD0031' },
+  { name: 'TypeScript',     color: '#3178C6' },
+  { name: 'Next.js',        color: '#ffffff' },
+  { name: 'RxJS',           color: '#B7178C' },
+  { name: 'Ag-Grid',        color: '#FF7043' },
+  { name: 'Node.js',        color: '#68A063' },
+  { name: 'WebSockets',     color: '#00F5D4' },
+  { name: 'Vitest',         color: '#6E9F18' },
+  { name: 'Docker',         color: '#2496ED' },
+  { name: 'Jenkins',        color: '#D33833' },
+  { name: 'GitHub Copilot', color: '#FF4D6D' },
 ];
 
+const expertise = [
+  {
+    tag: '01',
+    title: 'React Architecture',
+    desc: 'Scalable component hierarchies, state management (Redux/Zustand/Context), performance optimization, and framework migration (Angular → React) with zero downtime.',
+    tags: ['React 18', 'Next.js', 'Redux', 'Vite'],
+    accent: '#FF4D6D',
+  },
+  {
+    tag: '02',
+    title: 'Angular Mastery',
+    desc: 'Enterprise Angular apps from RxJS-driven reactive patterns to modular architecture. Delivered mission-critical modules for Citi TTS and Morgan Stanley.',
+    tags: ['Angular', 'RxJS', 'NgRx', 'AG Grid'],
+    accent: '#00F5D4',
+  },
+  {
+    tag: '03',
+    title: 'Design Systems',
+    desc: 'Building and enforcing shared component libraries and design tokens. Ensuring cross-team UI consistency, accessibility (WCAG), and brand fidelity.',
+    tags: ['MUI', 'Storybook', 'WCAG', 'Tokens'],
+    accent: '#FFB347',
+  },
+  {
+    tag: '04',
+    title: 'AI-Augmented Dev',
+    desc: 'Integrating GitHub Copilot and GenAI tools into team workflows. Proficient in agentic AI patterns that accelerate delivery cycles by 30%+.',
+    tags: ['Copilot', 'GenAI', 'Agentic AI', 'LLMs'],
+    accent: '#6C63FF',
+  },
+  {
+    tag: '05',
+    title: 'Team Leadership',
+    desc: 'Leading cross-functional agile UI teams. Sprint planning, PR reviews, CI/CD pipeline ownership, mentoring junior engineers, and stakeholder communication.',
+    tags: ['Agile', 'Jira', 'Bitbucket', 'Scrum'],
+    accent: '#FF4D6D',
+  },
+  {
+    tag: '06',
+    title: 'Performance & Quality',
+    desc: 'Core Web Vitals optimization, bundle analysis, Vitest/Jest coverage enforcement, SonarQube quality gates, and Jenkins/Docker CI/CD pipelines.',
+    tags: ['Vitest', 'SonarQube', 'Docker', 'Jenkins'],
+    accent: '#00F5D4',
+  },
+];
+
+/* ── TYPEWRITER ── */
 function useTypewriter(words: string[], speed = 80) {
   const [display, setDisplay] = useState('');
   const [wordIdx, setWordIdx] = useState(0);
@@ -69,8 +115,49 @@ function useTypewriter(words: string[], speed = 80) {
   return display;
 }
 
+/* ── SCRAMBLE TEXT ── */
+function ScrambleText({ text, className = '' }: { text: string; className?: string }) {
+  const [display, setDisplay] = useState(text);
+  const [hovered, setHovered] = useState(false);
+  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%';
+
+  const scramble = () => {
+    setHovered(true);
+    let iter = 0;
+    const interval = setInterval(() => {
+      setDisplay(
+        text
+          .split('')
+          .map((ch, i) => {
+            if (i < iter) return text[i];
+            return ch === ' ' ? ' ' : chars[Math.floor(Math.random() * chars.length)];
+          })
+          .join('')
+      );
+      iter += 1 / 2;
+      if (iter >= text.length) {
+        setDisplay(text);
+        clearInterval(interval);
+        setHovered(false);
+      }
+    }, 30);
+  };
+
+  return (
+    <Box
+      component="span"
+      onMouseEnter={scramble}
+      sx={{ cursor: 'default', display: 'inline-block' }}
+      className={className}
+    >
+      {display}
+    </Box>
+  );
+}
+
+/* ── ANIMATED COUNTER ── */
 function AnimatedCounter({ target }: { target: string }) {
-  const [count, setCount] = useState(target);
+  const [count, setCount] = useState('0');
   const ref = useRef<HTMLSpanElement>(null);
   const hasRun = useRef(false);
 
@@ -82,15 +169,13 @@ function AnimatedCounter({ target }: { target: string }) {
         const suffix = target.replace(/[\d]/g, '');
         if (isNaN(num)) { setCount(target); return; }
         let start = 0;
-        const duration = 1200;
         const steps = 40;
         const step = num / steps;
-        const interval = duration / steps;
         const timer = setInterval(() => {
           start += step;
           if (start >= num) { setCount(target); clearInterval(timer); }
           else setCount(Math.floor(start) + suffix);
-        }, interval);
+        }, 1200 / steps);
         observer.disconnect();
       }
     }, { threshold: 0.3 });
@@ -105,23 +190,30 @@ export default function Home() {
   const role = useTypewriter(roles, 75);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
+  /* ── PARTICLE CANVAS ── */
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
-    canvas.width = canvas.offsetWidth;
-    canvas.height = canvas.offsetHeight;
 
-    const particles: { x: number; y: number; vx: number; vy: number; r: number; alpha: number }[] = [];
-    for (let i = 0; i < 60; i++) {
+    const resize = () => {
+      canvas.width = canvas.offsetWidth;
+      canvas.height = canvas.offsetHeight;
+    };
+    resize();
+
+    const particles: { x: number; y: number; vx: number; vy: number; r: number; alpha: number; color: string }[] = [];
+    const colors = ['255,77,109', '108,99,255', '0,245,212'];
+    for (let i = 0; i < 55; i++) {
       particles.push({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height,
-        vx: (Math.random() - 0.5) * 0.4,
-        vy: (Math.random() - 0.5) * 0.4,
-        r: Math.random() * 1.5 + 0.5,
-        alpha: Math.random() * 0.4 + 0.1,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35,
+        r: Math.random() * 1.2 + 0.4,
+        alpha: Math.random() * 0.35 + 0.08,
+        color: colors[Math.floor(Math.random() * colors.length)],
       });
     }
 
@@ -136,20 +228,19 @@ export default function Home() {
         if (p.y > canvas.height) p.y = 0;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(179,136,255,${p.alpha})`;
+        ctx.fillStyle = `rgba(${p.color},${p.alpha})`;
         ctx.fill();
       });
-      // Draw lines between nearby particles
       for (let i = 0; i < particles.length; i++) {
         for (let j = i + 1; j < particles.length; j++) {
           const dx = particles[i].x - particles[j].x;
           const dy = particles[i].y - particles[j].y;
           const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 120) {
+          if (dist < 110) {
             ctx.beginPath();
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.strokeStyle = `rgba(103,80,164,${0.15 * (1 - dist / 120)})`;
+            ctx.strokeStyle = `rgba(255,77,109,${0.08 * (1 - dist / 110)})`;
             ctx.lineWidth = 0.5;
             ctx.stroke();
           }
@@ -159,89 +250,90 @@ export default function Home() {
     };
     draw();
 
-    const handleResize = () => {
-      canvas.width = canvas.offsetWidth;
-      canvas.height = canvas.offsetHeight;
-    };
-    window.addEventListener('resize', handleResize);
-    return () => { cancelAnimationFrame(animId); window.removeEventListener('resize', handleResize); };
+    window.addEventListener('resize', resize, { passive: true });
+    return () => { cancelAnimationFrame(animId); window.removeEventListener('resize', resize); };
   }, []);
+
+  /* ── MARQUEE CONTENT (doubled for seamless loop) ── */
+  const marqueeItems = [...techStack, ...techStack];
 
   return (
     <Box>
-      {/* ===== HERO ===== */}
+
+      {/* ════════════════════════════════════
+          HERO
+      ════════════════════════════════════ */}
       <Box
         sx={{
           position: 'relative',
-          minHeight: { xs: '92vh', md: '88vh' },
+          minHeight: { xs: '92vh', md: '90vh' },
           display: 'flex',
           alignItems: 'center',
           overflow: 'hidden',
-          background: 'linear-gradient(135deg, #0D0D1A 0%, #1A1033 50%, #0D0D1A 100%)',
+          background: 'var(--bg)',
         }}
       >
-        {/* Animated canvas particles */}
+        {/* Particles */}
         <canvas
           ref={canvasRef}
-          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none' }}
+          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none', zIndex: 0 }}
         />
-        {/* Blob backgrounds */}
+
+        {/* Blobs */}
         <Box className="blob-container" aria-hidden="true">
-          <Box className="blob blob-1" />
-          <Box className="blob blob-2" />
-          <Box className="blob blob-3" />
+          <Box className="blob blob-coral" />
+          <Box className="blob blob-indigo" />
+          <Box className="blob blob-cyan" />
         </Box>
 
+        {/* Dot grid */}
+        <Box className="dot-grid" aria-hidden="true" sx={{ zIndex: 0, opacity: 0.6 }} />
+
         <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 1, py: { xs: 6, md: 4 } }}>
-          <Grid container spacing={4} component="div">
-            <Grid size={{ xs: 12, md: 8 }}>
+          <Grid container spacing={{ xs: 4, md: 6 }} sx={{ alignItems: 'center' }} component="div">
+
+            {/* ── Left: Main text ── */}
+            <Grid size={{ xs: 12, md: 7 }}>
+
               {/* Status badge */}
               <Box
                 sx={{
                   display: 'inline-flex',
                   alignItems: 'center',
-                  gap: 1,
+                  gap: 1.25,
                   px: 2,
                   py: 0.75,
-                  borderRadius: '100px',
-                  border: '1px solid rgba(103,80,164,0.4)',
-                  background: 'rgba(103,80,164,0.1)',
-                  mb: 3,
-                  fontSize: '0.82rem',
-                  fontFamily: '"JetBrains Mono", monospace',
-                  color: '#B388FF',
+                  borderRadius: '6px',
+                  border: '1px solid rgba(255,77,109,0.25)',
+                  background: 'rgba(255,77,109,0.06)',
+                  mb: 4,
+                  fontSize: '0.75rem',
+                  fontFamily: '"Fira Code", monospace',
+                  color: '#FF4D6D',
+                  letterSpacing: '0.04em',
                 }}
               >
-                <Box
-                  component="span"
-                  sx={{
-                    width: 8, height: 8, borderRadius: '50%',
-                    background: '#4CAF50',
-                    boxShadow: '0 0 8px #4CAF50',
-                    animation: 'cursorBlink 2s ease-in-out infinite',
-                  }}
-                />
-                Open to Senior Architect & Lead Roles
+                <Box className="status-dot" />
+                Open to Senior Architect &amp; Lead Roles
               </Box>
 
-              {/* Main headline */}
+              {/* Name */}
               <Typography
                 variant="h1"
                 sx={{
-                  fontSize: { xs: '2.6rem', sm: '3.5rem', md: '5rem' },
-                  fontWeight: 800,
+                  fontSize: { xs: '3rem', sm: '4rem', md: '5.5rem' },
+                  fontWeight: 700,
                   mb: 2,
-                  letterSpacing: '-0.03em',
-                  lineHeight: 1.05,
-                  color: '#E6E1E5',
+                  lineHeight: 0.95,
+                  color: 'var(--text-primary)',
                 }}
               >
-                Purvanshu
+                <ScrambleText text="Purvanshu" />
                 <br />
                 <Box
                   component="span"
                   sx={{
-                    background: 'linear-gradient(135deg, #6750A4, #B388FF)',
+                    background: 'linear-gradient(135deg, #FF4D6D 0%, #6C63FF 100%)',
                     WebkitBackgroundClip: 'text',
                     WebkitTextFillColor: 'transparent',
                     backgroundClip: 'text',
@@ -251,7 +343,7 @@ export default function Home() {
                 </Box>
               </Typography>
 
-              {/* Typewriter */}
+              {/* Typewriter role */}
               <Box
                 sx={{
                   display: 'flex',
@@ -261,229 +353,370 @@ export default function Home() {
                   minHeight: 48,
                 }}
               >
-                <Typography
+                <Box
+                  component="span"
                   sx={{
-                    fontFamily: '"JetBrains Mono", monospace',
-                    fontSize: { xs: '1.1rem', md: '1.4rem' },
-                    color: '#938F99',
-                    fontWeight: 400,
+                    fontFamily: '"Fira Code", monospace',
+                    fontSize: { xs: '1rem', md: '1.25rem' },
+                    color: 'rgba(242,242,255,0.35)',
+                    mr: 0.5,
                   }}
                 >
-                  &gt;&nbsp;
-                  <Box component="span" sx={{ color: '#B388FF', fontWeight: 600 }}>
-                    {role}
-                  </Box>
-                  <Box
-                    component="span"
-                    className="typewriter-cursor"
-                    sx={{ ml: 0.5 }}
-                  />
+                  &gt;
+                </Box>
+                <Typography
+                  sx={{
+                    fontFamily: '"Fira Code", monospace',
+                    fontSize: { xs: '1rem', md: '1.2rem' },
+                    color: '#FF4D6D',
+                    fontWeight: 500,
+                  }}
+                >
+                  {role}
                 </Typography>
+                <Box className="typewriter-cursor" />
               </Box>
 
+              {/* Description */}
               <Typography
                 variant="body1"
                 sx={{
-                  color: '#938F99',
-                  fontSize: { xs: '1rem', md: '1.1rem' },
-                  maxWidth: 620,
+                  color: 'var(--text-muted)',
+                  fontSize: { xs: '1rem', md: '1.05rem' },
+                  maxWidth: 580,
                   mb: 5,
-                  lineHeight: 1.75,
+                  lineHeight: 1.8,
                 }}
               >
                 12+ years crafting enterprise-grade UIs at{' '}
-                <Box component="span" sx={{ color: '#B388FF', fontWeight: 600 }}>Citicorp (Citi TTS)</Box>,{' '}
-                <Box component="span" sx={{ color: '#B388FF', fontWeight: 600 }}>Morgan Stanley via TCS</Box>, and{' '}
-                <Box component="span" sx={{ color: '#B388FF', fontWeight: 600 }}>Sterlite Technologies</Box>.
-                Specialising in React & Angular architecture, design systems, and AI-augmented development.
+                <Box component="span" sx={{ color: 'var(--text-primary)', fontWeight: 600 }}>Citicorp (Citi TTS)</Box>,{' '}
+                <Box component="span" sx={{ color: 'var(--text-primary)', fontWeight: 600 }}>Morgan Stanley via TCS</Box>, and{' '}
+                <Box component="span" sx={{ color: 'var(--text-primary)', fontWeight: 600 }}>Sterlite Technologies</Box>.
+                {' '}Specialising in React &amp; Angular architecture, design systems, and AI-augmented development.
               </Typography>
 
+              {/* CTAs */}
               <Box sx={{ display: 'flex', gap: 2, flexWrap: 'wrap' }}>
-                <Button
-                  variant="contained"
-                  size="large"
+                <Box
                   component={Link}
                   href="/projects"
-                  endIcon={<ArrowForwardIcon />}
                   aria-label="View Purvanshu's case studies"
-                  sx={{ px: 4, py: 1.5, fontSize: '1rem' }}
+                  sx={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 1.5,
+                    px: 3.5,
+                    py: 1.5,
+                    borderRadius: '8px',
+                    background: 'linear-gradient(135deg, #FF4D6D, #FF8E53)',
+                    color: '#fff',
+                    fontFamily: '"Satoshi", sans-serif',
+                    fontWeight: 600,
+                    fontSize: '0.95rem',
+                    textDecoration: 'none',
+                    boxShadow: '0 4px 24px rgba(255,77,109,0.4)',
+                    transition: 'all 0.18s ease',
+                    '&:hover': {
+                      boxShadow: '0 8px 32px rgba(255,77,109,0.55)',
+                      transform: 'translateY(-2px)',
+                    },
+                  }}
                 >
                   View Case Studies
-                </Button>
-                <Button
-                  variant="outlined"
-                  size="large"
+                  <ArrowForwardIcon sx={{ fontSize: 18 }} />
+                </Box>
+
+                <Box
                   component="a"
                   href="https://linkedin.com/in/purvanshu"
                   target="_blank"
                   rel="noopener noreferrer"
-                  endIcon={<OpenInNewIcon fontSize="small" />}
                   aria-label="Connect on LinkedIn"
-                  sx={{ px: 4, py: 1.5, fontSize: '1rem' }}
+                  sx={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 1.5,
+                    px: 3.5,
+                    py: 1.5,
+                    borderRadius: '8px',
+                    background: 'transparent',
+                    color: 'var(--text-primary)',
+                    fontFamily: '"Satoshi", sans-serif',
+                    fontWeight: 600,
+                    fontSize: '0.95rem',
+                    textDecoration: 'none',
+                    border: '1px solid rgba(255,255,255,0.12)',
+                    transition: 'all 0.18s ease',
+                    '&:hover': {
+                      borderColor: '#FF4D6D',
+                      color: '#FF4D6D',
+                      boxShadow: '0 0 20px rgba(255,77,109,0.15)',
+                    },
+                  }}
                 >
                   LinkedIn Profile
-                </Button>
+                  <OpenInNewIcon sx={{ fontSize: 16 }} />
+                </Box>
               </Box>
             </Grid>
 
-            {/* Right side floating code card */}
-            <Grid size={{ xs: 12, md: 4 }} sx={{ display: { xs: 'none', md: 'block' } }}>
+            {/* ── Right: Code snippet card ── */}
+            <Grid size={{ xs: 12, md: 5 }} sx={{ display: { xs: 'none', md: 'block' } }}>
               <Box
                 sx={{
-                  background: 'rgba(20,18,28,0.9)',
-                  border: '1px solid rgba(103,80,164,0.3)',
-                  borderRadius: '20px',
-                  p: 3,
-                  fontFamily: '"JetBrains Mono", monospace',
-                  fontSize: '0.82rem',
-                  lineHeight: 1.9,
-                  boxShadow: '0 0 60px rgba(103,80,164,0.2)',
-                  position: 'relative',
+                  background: '#0d0d1e',
+                  border: '1px solid rgba(255,255,255,0.08)',
+                  borderRadius: '16px',
+                  p: '0',
                   overflow: 'hidden',
+                  boxShadow: '0 32px 64px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,77,109,0.1)',
+                  position: 'relative',
                 }}
               >
-                <Box sx={{ display: 'flex', gap: 1, mb: 2 }}>
+                {/* Window chrome */}
+                <Box
+                  sx={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 1,
+                    px: 2,
+                    py: 1.5,
+                    borderBottom: '1px solid rgba(255,255,255,0.06)',
+                    background: 'rgba(255,255,255,0.02)',
+                  }}
+                >
                   {['#FF5F57', '#FFBD2E', '#28C840'].map((c, i) => (
-                    <Box key={i} sx={{ width: 12, height: 12, borderRadius: '50%', background: c }} />
+                    <Box key={i} sx={{ width: 11, height: 11, borderRadius: '50%', background: c }} />
                   ))}
+                  <Box sx={{ ml: 1.5, fontFamily: '"Fira Code", monospace', fontSize: '0.68rem', color: 'rgba(255,255,255,0.25)' }}>
+                    architect.ts
+                  </Box>
                 </Box>
-                <Box component="pre" sx={{ m: 0, color: '#938F99', fontSize: '0.78rem' }}>
-                  <Box component="span" sx={{ color: '#6699CC' }}>const </Box>
-                  <Box component="span" sx={{ color: '#B388FF' }}>architect</Box>
-                  <Box component="span" sx={{ color: '#E6E1E5' }}> = {'{'}</Box>{'\n'}
-                  <Box component="span" sx={{ color: '#E6E1E5' }}>{'  '}name</Box>
-                  <Box component="span" sx={{ color: '#938F99' }}>: </Box>
-                  <Box component="span" sx={{ color: '#98C379' }}>"Purvanshu Kamdar"</Box>
-                  <Box component="span" sx={{ color: '#E6E1E5' }}>,</Box>{'\n'}
-                  <Box component="span" sx={{ color: '#E6E1E5' }}>{'  '}role</Box>
-                  <Box component="span" sx={{ color: '#938F99' }}>: </Box>
-                  <Box component="span" sx={{ color: '#98C379' }}>"AVP - UI @ Citi"</Box>
-                  <Box component="span" sx={{ color: '#E6E1E5' }}>,</Box>{'\n'}
-                  <Box component="span" sx={{ color: '#E6E1E5' }}>{'  '}exp</Box>
-                  <Box component="span" sx={{ color: '#938F99' }}>: </Box>
-                  <Box component="span" sx={{ color: '#D19A66' }}>12</Box>
-                  <Box component="span" sx={{ color: '#938F99' }}>,  </Box>
-                  <Box component="span" sx={{ color: '#5C6370' }}>// years</Box>{'\n'}
-                  <Box component="span" sx={{ color: '#E6E1E5' }}>{'  '}stack</Box>
-                  <Box component="span" sx={{ color: '#938F99' }}>: [</Box>{'\n'}
-                  <Box component="span" sx={{ color: '#98C379' }}>{'    '}"React"</Box>
-                  <Box component="span" sx={{ color: '#938F99' }}>, </Box>
-                  <Box component="span" sx={{ color: '#98C379' }}>"Angular"</Box>
-                  <Box component="span" sx={{ color: '#938F99' }}>,</Box>{'\n'}
-                  <Box component="span" sx={{ color: '#98C379' }}>{'    '}"TypeScript"</Box>
-                  <Box component="span" sx={{ color: '#938F99' }}>, </Box>
-                  <Box component="span" sx={{ color: '#98C379' }}>"GenAI"</Box>{'\n'}
-                  <Box component="span" sx={{ color: '#938F99' }}>{'  '}],</Box>{'\n'}
-                  <Box component="span" sx={{ color: '#E6E1E5' }}>{'  '}awards</Box>
-                  <Box component="span" sx={{ color: '#938F99' }}>: </Box>
-                  <Box component="span" sx={{ color: '#D19A66' }}>3</Box>
-                  <Box component="span" sx={{ color: '#E6E1E5' }}>,</Box>{'\n'}
-                  <Box component="span" sx={{ color: '#E6E1E5' }}>{'}'}</Box>
+
+                {/* Code body */}
+                <Box
+                  component="pre"
+                  sx={{
+                    m: 0,
+                    p: 3,
+                    fontFamily: '"Fira Code", monospace',
+                    fontSize: '0.8rem',
+                    lineHeight: 2,
+                    overflow: 'hidden',
+                  }}
+                >
+                  <Box component="span" sx={{ color: '#6C63FF' }}>const </Box>
+                  <Box component="span" sx={{ color: '#FF4D6D' }}>architect</Box>
+                  <Box component="span" sx={{ color: 'rgba(242,242,255,0.5)' }}> = {'{'}</Box>{'\n'}
+                  <Box component="span" sx={{ color: 'rgba(242,242,255,0.5)' }}>{'  '}name</Box>
+                  <Box component="span" sx={{ color: 'rgba(242,242,255,0.3)' }}>: </Box>
+                  <Box component="span" sx={{ color: '#00F5D4' }}>&quot;Purvanshu Kamdar&quot;</Box>
+                  <Box component="span" sx={{ color: 'rgba(242,242,255,0.5)' }}>,</Box>{'\n'}
+                  <Box component="span" sx={{ color: 'rgba(242,242,255,0.5)' }}>{'  '}role</Box>
+                  <Box component="span" sx={{ color: 'rgba(242,242,255,0.3)' }}>: </Box>
+                  <Box component="span" sx={{ color: '#00F5D4' }}>&quot;AVP - UI @ Citi&quot;</Box>
+                  <Box component="span" sx={{ color: 'rgba(242,242,255,0.5)' }}>,</Box>{'\n'}
+                  <Box component="span" sx={{ color: 'rgba(242,242,255,0.5)' }}>{'  '}exp</Box>
+                  <Box component="span" sx={{ color: 'rgba(242,242,255,0.3)' }}>: </Box>
+                  <Box component="span" sx={{ color: '#FFB347' }}>12</Box>
+                  <Box component="span" sx={{ color: 'rgba(127,140,173,0.6)' }}>,  {'//'} years</Box>{'\n'}
+                  <Box component="span" sx={{ color: 'rgba(242,242,255,0.5)' }}>{'  '}stack</Box>
+                  <Box component="span" sx={{ color: 'rgba(242,242,255,0.3)' }}>: [</Box>{'\n'}
+                  <Box component="span" sx={{ color: '#00F5D4' }}>{'    '}&quot;React&quot;</Box>
+                  <Box component="span" sx={{ color: 'rgba(242,242,255,0.3)' }}>, </Box>
+                  <Box component="span" sx={{ color: '#00F5D4' }}>&quot;Angular&quot;</Box>
+                  <Box component="span" sx={{ color: 'rgba(242,242,255,0.3)' }}>,</Box>{'\n'}
+                  <Box component="span" sx={{ color: '#00F5D4' }}>{'    '}&quot;TypeScript&quot;</Box>
+                  <Box component="span" sx={{ color: 'rgba(242,242,255,0.3)' }}>, </Box>
+                  <Box component="span" sx={{ color: '#00F5D4' }}>&quot;GenAI&quot;</Box>{'\n'}
+                  <Box component="span" sx={{ color: 'rgba(242,242,255,0.3)' }}>{'  '}],</Box>{'\n'}
+                  <Box component="span" sx={{ color: 'rgba(242,242,255,0.5)' }}>{'  '}awards</Box>
+                  <Box component="span" sx={{ color: 'rgba(242,242,255,0.3)' }}>: </Box>
+                  <Box component="span" sx={{ color: '#FFB347' }}>3</Box>
+                  <Box component="span" sx={{ color: 'rgba(242,242,255,0.5)' }}>,</Box>{'\n'}
+                  <Box component="span" sx={{ color: 'rgba(242,242,255,0.3)' }}>{'}'}</Box>
                 </Box>
+
+                {/* Glow accent */}
+                <Box
+                  sx={{
+                    position: 'absolute',
+                    bottom: -40,
+                    right: -40,
+                    width: 180,
+                    height: 180,
+                    borderRadius: '50%',
+                    background: 'radial-gradient(circle, rgba(255,77,109,0.15), transparent 70%)',
+                    pointerEvents: 'none',
+                  }}
+                />
               </Box>
             </Grid>
           </Grid>
         </Container>
+
+        {/* Scroll hint */}
+        <Box
+          sx={{
+            position: 'absolute',
+            bottom: 36,
+            left: '50%',
+            transform: 'translateX(-50%)',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            gap: 1,
+            opacity: 0.35,
+            animation: 'scrollHint 2.4s ease-in-out infinite',
+            '@keyframes scrollHint': {
+              '0%, 100%': { transform: 'translateX(-50%) translateY(0)', opacity: 0.35 },
+              '50%':       { transform: 'translateX(-50%) translateY(6px)', opacity: 0.6 },
+            },
+          }}
+          aria-hidden="true"
+        >
+          <Box
+            sx={{
+              width: 22,
+              height: 36,
+              borderRadius: '11px',
+              border: '1px solid rgba(255,255,255,0.25)',
+              display: 'flex',
+              justifyContent: 'center',
+              pt: 1,
+            }}
+          >
+            <Box
+              sx={{
+                width: 3,
+                height: 8,
+                borderRadius: '2px',
+                background: '#FF4D6D',
+                animation: 'scrollDot 2.4s ease-in-out infinite',
+                '@keyframes scrollDot': {
+                  '0%, 100%': { transform: 'translateY(0)', opacity: 0.8 },
+                  '50%':       { transform: 'translateY(8px)', opacity: 0.2 },
+                },
+              }}
+            />
+          </Box>
+        </Box>
       </Box>
 
-      {/* ===== STATS ===== */}
-      <Box sx={{ py: { xs: 6, md: 8 }, background: '#0D0D1A' }}>
+      {/* ════════════════════════════════════
+          STATS
+      ════════════════════════════════════ */}
+      <Box
+        sx={{
+          py: { xs: 8, md: 10 },
+          background: 'var(--bg-surface)',
+          borderTop: '1px solid rgba(255,255,255,0.05)',
+          borderBottom: '1px solid rgba(255,255,255,0.05)',
+        }}
+      >
         <Container maxWidth="lg">
-          <Grid container spacing={3} component="div">
+          <Grid container spacing={0} component="div">
             {stats.map((stat, i) => (
-              <Grid size={{ xs: 6, md: 3 }} key={i}>
-                <Box
-                  className="glass-card stat-card"
-                  sx={{ p: 3, textAlign: 'center', cursor: 'default' }}
-                >
-                  <Typography
-                    sx={{
-                      fontFamily: '"Space Grotesk", sans-serif',
-                      fontWeight: 800,
-                      fontSize: { xs: '2rem', md: '2.8rem' },
-                      background: 'linear-gradient(135deg, #6750A4, #B388FF)',
-                      WebkitBackgroundClip: 'text',
-                      WebkitTextFillColor: 'transparent',
-                      backgroundClip: 'text',
-                      lineHeight: 1,
-                      mb: 0.5,
-                    }}
-                  >
-                    <AnimatedCounter target={stat.value} />
-                  </Typography>
-                  <Typography sx={{ color: '#E6E1E5', fontWeight: 600, fontSize: '0.9rem', mb: 0.25 }}>
-                    {stat.label}
-                  </Typography>
-                  <Typography sx={{ color: '#938F99', fontSize: '0.78rem', fontFamily: '"JetBrains Mono", monospace' }}>
-                    {stat.sub}
-                  </Typography>
+              <Grid
+                size={{ xs: 6, md: 3 }}
+                key={i}
+                sx={{
+                  p: { xs: 3, md: 5 },
+                  borderRight: i < 3 ? '1px solid rgba(255,255,255,0.05)' : 'none',
+                  borderBottom: { xs: i < 2 ? '1px solid rgba(255,255,255,0.05)' : 'none', md: 'none' },
+                  textAlign: 'center',
+                  position: 'relative',
+                  cursor: 'default',
+                  transition: 'background 0.3s ease',
+                  '&:hover': { background: 'rgba(255,77,109,0.03)' },
+                  '&:hover .stat-outline': { color: 'var(--coral)', WebkitTextStroke: '0px transparent' },
+                }}
+              >
+                {/* number */}
+                <Box className="stat-outline">
+                  <AnimatedCounter target={stat.value} />
                 </Box>
+                <Typography
+                  sx={{
+                    color: 'var(--text-primary)',
+                    fontFamily: '"Clash Display", sans-serif',
+                    fontWeight: 600,
+                    fontSize: { xs: '0.85rem', md: '1rem' },
+                    mt: 1,
+                    mb: 0.5,
+                  }}
+                >
+                  {stat.label}
+                </Typography>
+                <Typography
+                  sx={{
+                    fontFamily: '"Fira Code", monospace',
+                    fontSize: '0.7rem',
+                    color: 'var(--text-dim)',
+                    letterSpacing: '0.05em',
+                  }}
+                >
+                  {stat.sub}
+                </Typography>
               </Grid>
             ))}
           </Grid>
         </Container>
       </Box>
 
-      {/* ===== WHAT I DO ===== */}
-      <Box sx={{ py: { xs: 6, md: 10 }, background: 'linear-gradient(180deg, #0D0D1A, #120D22)' }}>
+      {/* ════════════════════════════════════
+          WHAT I BUILD
+      ════════════════════════════════════ */}
+      <Box sx={{ py: { xs: 8, md: 14 }, background: 'var(--bg)' }}>
         <Container maxWidth="lg">
-          <Box sx={{ textAlign: 'center', mb: 7 }}>
-            <Typography
-              variant="overline"
-              sx={{ color: '#6750A4', letterSpacing: '0.2em', mb: 1, display: 'block' }}
-            >
+          {/* Section header */}
+          <Box sx={{ mb: { xs: 6, md: 10 } }}>
+            <Box className="section-label" sx={{ mb: 2.5 }}>
               Expertise
-            </Typography>
-            <Typography variant="h2" sx={{ color: '#E6E1E5', mb: 2, fontSize: { xs: '1.9rem', md: '2.8rem' } }}>
-              What I Build &amp;{' '}
-              <Box component="span" sx={{ background: 'linear-gradient(135deg, #6750A4, #B388FF)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
-                Lead
-              </Box>
-            </Typography>
-            <Typography sx={{ color: '#938F99', maxWidth: 560, mx: 'auto', fontSize: '1rem' }}>
-              From component libraries to full-scale migrations — I architect, build, and lead teams that ship.
-            </Typography>
+            </Box>
+            <Grid container spacing={4} sx={{ alignItems: 'flex-end' }} component="div">
+              <Grid size={{ xs: 12, md: 7 }}>
+                <Typography
+                  variant="h2"
+                  sx={{
+                    fontSize: { xs: '2rem', md: '3.5rem' },
+                    color: 'var(--text-primary)',
+                    lineHeight: 1.05,
+                  }}
+                >
+                  What I Build{' '}
+                  <Box
+                    component="span"
+                    sx={{
+                      background: 'linear-gradient(135deg, #FF4D6D, #6C63FF)',
+                      WebkitBackgroundClip: 'text',
+                      WebkitTextFillColor: 'transparent',
+                      backgroundClip: 'text',
+                    }}
+                  >
+                    &amp; Lead
+                  </Box>
+                </Typography>
+              </Grid>
+              <Grid size={{ xs: 12, md: 5 }}>
+                <Typography
+                  sx={{
+                    color: 'var(--text-muted)',
+                    fontSize: '0.95rem',
+                    lineHeight: 1.75,
+                    borderLeft: '2px solid rgba(255,77,109,0.3)',
+                    pl: 2.5,
+                  }}
+                >
+                  From component libraries to full-scale migrations — I architect, build, and lead teams that ship.
+                </Typography>
+              </Grid>
+            </Grid>
           </Box>
 
-          <Grid container spacing={3} component="div">
-            {[
-              {
-                emoji: '⚛️',
-                title: 'React Architecture',
-                desc: 'Scalable component hierarchies, state management (Redux/Zustand/Context), performance optimization, and framework migration (Angular → React) with zero downtime.',
-                tags: ['React 18', 'Next.js', 'Redux', 'Vite'],
-              },
-              {
-                emoji: '🅰️',
-                title: 'Angular Mastery',
-                desc: 'Enterprise Angular apps from RxJS-driven reactive patterns to modular architecture. Delivered mission-critical modules for Citi TTS and Morgan Stanley.',
-                tags: ['Angular', 'RxJS', 'NgRx', 'AG Grid'],
-              },
-              {
-                emoji: '🧩',
-                title: 'Design Systems',
-                desc: 'Building and enforcing shared component libraries and design tokens. Ensuring cross-team UI consistency, accessibility (WCAG), and brand fidelity.',
-                tags: ['MUI', 'Storybook', 'WCAG', 'Tokens'],
-              },
-              {
-                emoji: '🤖',
-                title: 'AI-Augmented Dev',
-                desc: 'Integrating GitHub Copilot and GenAI tools into team workflows. Proficient in agentic AI patterns that accelerate delivery cycles by 30%+.',
-                tags: ['Copilot', 'GenAI', 'Agentic AI', 'LLMs'],
-              },
-              {
-                emoji: '👥',
-                title: 'Team Leadership',
-                desc: 'Leading cross-functional agile UI teams. Sprint planning, PR reviews, CI/CD pipeline ownership, mentoring junior engineers, and stakeholder communication.',
-                tags: ['Agile', 'Jira', 'Bitbucket', 'Scrum'],
-              },
-              {
-                emoji: '⚡',
-                title: 'Performance & Quality',
-                desc: 'Core Web Vitals optimization, bundle analysis, Vitest/Jest coverage enforcement, SonarQube quality gates, and Jenkins/Docker CI/CD pipelines.',
-                tags: ['Vitest', 'SonarQube', 'Docker', 'Jenkins'],
-              },
-            ].map((item, i) => (
+          {/* Cards */}
+          <Grid container spacing={2} component="div">
+            {expertise.map((item, i) => (
               <Grid size={{ xs: 12, sm: 6, md: 4 }} key={i}>
                 <Box
                   className="glass-card"
@@ -494,30 +727,70 @@ export default function Home() {
                     flexDirection: 'column',
                     gap: 2,
                     cursor: 'default',
+                    borderLeft: `3px solid ${item.accent} !important`,
                   }}
                 >
-                  <Typography sx={{ fontSize: '2rem' }}>{item.emoji}</Typography>
-                  <Typography variant="h6" sx={{ color: '#E6E1E5', fontWeight: 700, fontSize: '1.05rem' }}>
+                  {/* Tag number */}
+                  <Box
+                    sx={{
+                      fontFamily: '"Fira Code", monospace',
+                      fontSize: '0.68rem',
+                      color: item.accent,
+                      letterSpacing: '0.1em',
+                      opacity: 0.7,
+                    }}
+                  >
+                    {item.tag}
+                  </Box>
+
+                  <Typography
+                    variant="h6"
+                    sx={{
+                      color: 'var(--text-primary)',
+                      fontFamily: '"Clash Display", sans-serif',
+                      fontWeight: 600,
+                      fontSize: '1.1rem',
+                      letterSpacing: '-0.01em',
+                    }}
+                  >
                     {item.title}
                   </Typography>
-                  <Typography sx={{ color: '#938F99', fontSize: '0.9rem', lineHeight: 1.7, flexGrow: 1 }}>
+
+                  <Typography
+                    sx={{
+                      color: 'var(--text-muted)',
+                      fontSize: '0.88rem',
+                      lineHeight: 1.75,
+                      flexGrow: 1,
+                    }}
+                  >
                     {item.desc}
                   </Typography>
-                  <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
+
+                  <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.75 }}>
                     {item.tags.map((t) => (
-                      <Chip
+                      <Box
                         key={t}
-                        label={t}
-                        size="small"
+                        component="span"
                         sx={{
-                          fontFamily: '"JetBrains Mono", monospace',
-                          fontSize: '0.72rem',
-                          bgcolor: 'rgba(103,80,164,0.1)',
-                          color: '#B388FF',
-                          border: '1px solid rgba(103,80,164,0.3)',
-                          height: 24,
+                          display: 'inline-flex',
+                          px: 1.25,
+                          py: 0.4,
+                          borderRadius: '4px',
+                          fontFamily: '"Fira Code", monospace',
+                          fontSize: '0.68rem',
+                          background: `${item.accent}12`,
+                          color: item.accent,
+                          border: `1px solid ${item.accent}28`,
+                          transition: 'all 0.18s ease',
+                          '&:hover': {
+                            background: `${item.accent}22`,
+                            border: `1px solid ${item.accent}55`,
+                          },
                         }}
-                      />
+                      >
+                        {t}
+                      </Box>
                     ))}
                   </Box>
                 </Box>
@@ -527,73 +800,191 @@ export default function Home() {
         </Container>
       </Box>
 
-      {/* ===== TECH STACK ===== */}
-      <Box sx={{ py: { xs: 6, md: 8 }, background: '#0D0D1A' }}>
-        <Container maxWidth="lg">
-          <Typography
-            variant="overline"
-            sx={{ color: '#6750A4', letterSpacing: '0.2em', display: 'block', textAlign: 'center', mb: 4 }}
-          >
-            Technology Stack
-          </Typography>
-          <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1.5, justifyContent: 'center' }}>
-            {techStack.map((tech) => (
+      {/* ════════════════════════════════════
+          TECH MARQUEE
+      ════════════════════════════════════ */}
+      <Box
+        sx={{
+          py: { xs: 5, md: 6 },
+          background: 'var(--bg-surface)',
+          overflow: 'hidden',
+          borderTop: '1px solid rgba(255,255,255,0.05)',
+          borderBottom: '1px solid rgba(255,255,255,0.05)',
+        }}
+      >
+        {/* Label */}
+        <Container maxWidth="lg" sx={{ mb: 4 }}>
+          <Box className="section-label">Technology Stack</Box>
+        </Container>
+
+        {/* Row 1 — left scroll */}
+        <Box sx={{ overflow: 'hidden', mb: 1 }}>
+          <Box className="marquee-track">
+            {marqueeItems.map((tech, i) => (
               <Box
-                key={tech.name}
-                className="skill-chip"
-                component="span"
-                sx={{
-                  '&:hover': { borderColor: tech.color, color: tech.color, boxShadow: `0 0 16px ${tech.color}44` },
-                }}
+                key={i}
+                className="marquee-item"
+                sx={{ '&:hover': { color: tech.color } }}
               >
+                <Box
+                  className="marquee-dot"
+                  sx={{ background: tech.color, boxShadow: `0 0 6px ${tech.color}66` }}
+                />
                 {tech.name}
               </Box>
             ))}
           </Box>
-        </Container>
+        </Box>
+
+        {/* Row 2 — right scroll */}
+        <Box sx={{ overflow: 'hidden' }}>
+          <Box className="marquee-track marquee-track-reverse">
+            {[...marqueeItems].reverse().map((tech, i) => (
+              <Box
+                key={i}
+                className="marquee-item"
+                sx={{ '&:hover': { color: tech.color } }}
+              >
+                <Box
+                  className="marquee-dot"
+                  sx={{ background: tech.color, boxShadow: `0 0 6px ${tech.color}66` }}
+                />
+                {tech.name}
+              </Box>
+            ))}
+          </Box>
+        </Box>
       </Box>
 
-      {/* ===== CTA ===== */}
-      <Box sx={{ py: { xs: 8, md: 12 }, background: 'linear-gradient(135deg, #1A1033, #0D0D1A)' }}>
-        <Container maxWidth="md" sx={{ textAlign: 'center' }}>
+      {/* ════════════════════════════════════
+          CTA
+      ════════════════════════════════════ */}
+      <Box
+        sx={{
+          py: { xs: 10, md: 16 },
+          position: 'relative',
+          overflow: 'hidden',
+          background: 'var(--bg)',
+        }}
+      >
+        {/* Mesh gradient bg */}
+        <Box
+          sx={{
+            position: 'absolute',
+            inset: 0,
+            background: `
+              radial-gradient(at 25% 40%, rgba(255,77,109,0.14) 0px, transparent 55%),
+              radial-gradient(at 75% 60%, rgba(108,99,255,0.14) 0px, transparent 55%),
+              radial-gradient(at 50% 10%, rgba(0,245,212,0.07) 0px, transparent 45%)
+            `,
+            pointerEvents: 'none',
+          }}
+          aria-hidden="true"
+        />
+
+        {/* Grid overlay */}
+        <Box className="grid-overlay" aria-hidden="true" sx={{ opacity: 0.4 }} />
+
+        <Container maxWidth="md" sx={{ position: 'relative', zIndex: 1, textAlign: 'center' }}>
+          {/* Overline */}
+          <Box className="section-label" sx={{ justifyContent: 'center', mb: 4 }}>
+            Let&apos;s collaborate
+          </Box>
+
           <Typography
             variant="h2"
             sx={{
-              color: '#E6E1E5',
-              mb: 2,
-              fontSize: { xs: '2rem', md: '3rem' },
-              fontWeight: 800,
+              fontSize: { xs: '2.2rem', sm: '3rem', md: '4rem' },
+              color: 'var(--text-primary)',
+              mb: 3,
+              lineHeight: 1.05,
             }}
           >
             Looking for a{' '}
-            <Box component="span" sx={{ background: 'linear-gradient(135deg, #6750A4, #B388FF)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
+            <Box
+              component="span"
+              sx={{
+                background: 'linear-gradient(135deg, #FF4D6D, #6C63FF)',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                backgroundClip: 'text',
+              }}
+            >
               Senior UI Leader?
             </Box>
           </Typography>
-          <Typography sx={{ color: '#938F99', mb: 5, fontSize: '1.05rem', maxWidth: 520, mx: 'auto' }}>
+
+          <Typography
+            sx={{
+              color: 'var(--text-muted)',
+              fontSize: { xs: '1rem', md: '1.1rem' },
+              maxWidth: 520,
+              mx: 'auto',
+              mb: 6,
+              lineHeight: 1.8,
+            }}
+          >
             Whether you need to architect a product from scratch, modernise legacy frontend, or scale a UI team — let&apos;s talk.
           </Typography>
+
           <Box sx={{ display: 'flex', gap: 2, justifyContent: 'center', flexWrap: 'wrap' }}>
-            <Button
-              variant="contained"
-              size="large"
+            <Box
               component={Link}
               href="/contact"
               aria-label="Get in touch with Purvanshu"
-              sx={{ px: 5, py: 1.5, fontSize: '1.05rem' }}
+              sx={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 1.5,
+                px: 4,
+                py: 1.75,
+                borderRadius: '10px',
+                background: 'linear-gradient(135deg, #FF4D6D, #FF8E53)',
+                color: '#fff',
+                fontFamily: '"Satoshi", sans-serif',
+                fontWeight: 600,
+                fontSize: '1rem',
+                textDecoration: 'none',
+                boxShadow: '0 4px 28px rgba(255,77,109,0.45)',
+                transition: 'all 0.18s ease',
+                '&:hover': {
+                  boxShadow: '0 8px 40px rgba(255,77,109,0.6)',
+                  transform: 'translateY(-3px)',
+                },
+              }}
             >
               Get in Touch
-            </Button>
-            <Button
-              variant="outlined"
-              size="large"
+              <ArrowForwardIcon sx={{ fontSize: 18 }} />
+            </Box>
+
+            <Box
               component={Link}
               href="/experience"
               aria-label="View Purvanshu's experience"
-              sx={{ px: 5, py: 1.5, fontSize: '1.05rem' }}
+              sx={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 1.5,
+                px: 4,
+                py: 1.75,
+                borderRadius: '10px',
+                background: 'transparent',
+                color: 'var(--text-primary)',
+                fontFamily: '"Satoshi", sans-serif',
+                fontWeight: 600,
+                fontSize: '1rem',
+                textDecoration: 'none',
+                border: '1px solid rgba(255,255,255,0.12)',
+                transition: 'all 0.18s ease',
+                '&:hover': {
+                  borderColor: '#FF4D6D',
+                  color: '#FF4D6D',
+                  boxShadow: '0 0 24px rgba(255,77,109,0.15)',
+                },
+              }}
             >
               View Experience
-            </Button>
+            </Box>
           </Box>
         </Container>
       </Box>

@@ -1,6 +1,6 @@
 "use client";
 
-import { Box, Container, Typography, Chip, Grid } from '@mui/material';
+import { Box, Container, Typography, Grid } from '@mui/material';
 import WorkspacePremiumIcon from '@mui/icons-material/WorkspacePremium';
 import { useEffect, useRef } from 'react';
 
@@ -20,6 +20,7 @@ const experiences = [
       'Pioneered GenAI adoption — integrating GitHub Copilot and Citi\'s internal AI tools to boost team velocity by 30%+.',
     ],
     tech: ['React', 'Angular', 'TypeScript', 'Ag-Grid', 'WebSockets', 'Vitest', 'Vite', 'Docker', 'Jenkins', 'GitHub Copilot', 'GenAI'],
+    accentColor: '#FF4D6D',
   },
   {
     role: 'Technology Specialist – UI (Contract via Xoriant)',
@@ -35,6 +36,7 @@ const experiences = [
       'Promoted to a direct CSIPL AVP-UI role based on consistently exceptional delivery and cross-team impact.',
     ],
     tech: ['Angular', 'RxJS', 'TypeScript', 'Jira', 'SonarQube', 'Agile'],
+    accentColor: '#00F5D4',
   },
   {
     role: 'UI Lead – IT Analyst (Client: Morgan Stanley)',
@@ -50,6 +52,7 @@ const experiences = [
       'Delivered internal and external training sessions on Angular and modern frontend best practices.',
     ],
     tech: ['Angular', 'RxJS', 'AG Grid', 'JavaScript', 'TypeScript', 'Jira', 'Agile Scrum'],
+    accentColor: '#6C63FF',
   },
   {
     role: 'UI SME – Software Engineer',
@@ -65,6 +68,7 @@ const experiences = [
       'Led, trained, and mentored UI development teams; delivered multiple product prototypes for enterprise clients.',
     ],
     tech: ['Angular', 'AngularJS', 'HTML5', 'CSS3', 'JavaScript', 'Telecom BSS'],
+    accentColor: '#FFB347',
   },
   {
     role: 'UI Developer (Associate via Aargee Staffing)',
@@ -80,6 +84,7 @@ const experiences = [
       'Engaged directly with government clients for requirements analysis and live solution presentations.',
     ],
     tech: ['JavaScript', 'jQuery', 'AngularJS', 'CSS3', 'HTML5', 'Bootstrap'],
+    accentColor: '#00F5D4',
   },
   {
     role: 'Web Developer',
@@ -93,16 +98,9 @@ const experiences = [
       'Managed end-to-end client communication, requirements analysis, and custom solution delivery.',
     ],
     tech: ['HTML5', 'CSS3', 'JavaScript', 'jQuery', 'Bootstrap'],
+    accentColor: '#7F8CAD',
   },
 ];
-
-const domainColors: Record<string, string> = {
-  'BFSI · Fintech': '#4CAF50',
-  'Financial Advisory': '#2196F3',
-  'Telecom · BSS-OSS': '#FF9800',
-  'Government': '#9C27B0',
-  'Freelance': '#607D8B',
-};
 
 function RevealBox({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -120,7 +118,6 @@ function RevealBox({ children, delay = 0 }: { children: React.ReactNode; delay?:
       { threshold: 0.05 }
     );
     observer.observe(el);
-    // Fallback: show after 1.2s regardless
     const fallback = setTimeout(show, 1200 + delay);
     return () => { observer.disconnect(); clearTimeout(fallback); };
   }, [delay]);
@@ -131,7 +128,7 @@ function RevealBox({ children, delay = 0 }: { children: React.ReactNode; delay?:
       style={{
         opacity: 0,
         transform: 'translateY(32px)',
-        transition: `opacity 0.7s cubic-bezier(0.4,0,0.2,1) ${delay}ms, transform 0.7s cubic-bezier(0.4,0,0.2,1) ${delay}ms`,
+        transition: `opacity 0.7s cubic-bezier(0.16,1,0.3,1) ${delay}ms, transform 0.7s cubic-bezier(0.16,1,0.3,1) ${delay}ms`,
       }}
     >
       {children}
@@ -141,293 +138,327 @@ function RevealBox({ children, delay = 0 }: { children: React.ReactNode; delay?:
 
 export default function Experience() {
   return (
-    <Box sx={{ minHeight: '100vh', background: '#0D0D1A', py: { xs: 6, md: 10 } }}>
+    <Box sx={{ minHeight: '100vh', background: 'var(--bg)', py: { xs: 6, md: 10 } }}>
       <Container maxWidth="lg">
-        {/* Header */}
-        <Box sx={{ mb: { xs: 6, md: 10 }, maxWidth: 720 }}>
-          <Typography
-            variant="overline"
-            sx={{ color: '#6750A4', letterSpacing: '0.2em', display: 'block', mb: 1.5 }}
-          >
-            Career Journey
-          </Typography>
-          <Typography
-            variant="h1"
-            sx={{
-              fontSize: { xs: '2.2rem', md: '3.5rem' },
-              fontWeight: 800,
-              color: '#E6E1E5',
-              mb: 2,
-            }}
-          >
-            12+ Years of{' '}
-            <Box
-              component="span"
+
+        {/* ── Page header ── */}
+        <RevealBox>
+          <Box sx={{ mb: { xs: 8, md: 12 }, maxWidth: 760 }}>
+            <Box className="section-label" sx={{ mb: 3 }}>Career Journey</Box>
+            <Typography
+              variant="h1"
               sx={{
-                background: 'linear-gradient(135deg, #6750A4, #B388FF)',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-                backgroundClip: 'text',
+                fontSize: { xs: '2.4rem', md: '4rem' },
+                fontWeight: 700,
+                color: 'var(--text-primary)',
+                mb: 2.5,
+                lineHeight: 1.0,
               }}
             >
-              Enterprise UI
-            </Box>{' '}
-            Excellence
-          </Typography>
-          <Typography sx={{ color: '#938F99', fontSize: '1rem', lineHeight: 1.7 }}>
-            From government portals to global banking platforms — a consistent record of architectural leadership,
-            cross-team collaboration, and award-winning delivery across BFSI, Telecom, and Government.
-          </Typography>
-        </Box>
+              12+ Years of{' '}
+              <Box
+                component="span"
+                sx={{
+                  background: 'linear-gradient(135deg, #FF4D6D, #6C63FF)',
+                  WebkitBackgroundClip: 'text',
+                  WebkitTextFillColor: 'transparent',
+                  backgroundClip: 'text',
+                }}
+              >
+                Enterprise UI
+              </Box>{' '}
+              Excellence
+            </Typography>
+            <Typography
+              sx={{
+                color: 'var(--text-muted)',
+                fontSize: '1rem',
+                lineHeight: 1.8,
+                borderLeft: '2px solid rgba(255,77,109,0.35)',
+                pl: 2.5,
+              }}
+            >
+              From government portals to global banking platforms — a consistent record of architectural leadership,
+              cross-team collaboration, and award-winning delivery across BFSI, Telecom, and Government.
+            </Typography>
+          </Box>
+        </RevealBox>
 
-        {/* Timeline */}
+        {/* ── Timeline ── */}
         <Box sx={{ position: 'relative' }}>
-          {/* Vertical line */}
+          {/* Vertical rail */}
           <Box
             sx={{
-              position: 'absolute',
-              left: { xs: 12, md: 20 },
-              top: 8,
-              bottom: 0,
-              width: 2,
-              background: 'linear-gradient(to bottom, #6750A4, rgba(103,80,164,0.05))',
               display: { xs: 'none', sm: 'block' },
+              position: 'absolute',
+              left: 10,
+              top: 10,
+              bottom: 0,
+              width: 1,
+              background: 'linear-gradient(to bottom, #FF4D6D 0%, rgba(255,77,109,0.05) 100%)',
             }}
           />
 
           <Box sx={{ display: 'flex', flexDirection: 'column', gap: { xs: 4, md: 5 } }}>
-            {experiences.map((exp, idx) => {
-              const dotColor = exp.current ? '#B388FF' : '#6750A4';
-              return (
-                <RevealBox key={idx} delay={idx * 80}>
-                  <Box sx={{ display: 'flex', gap: { xs: 0, sm: 4 } }}>
-                    {/* Timeline dot */}
-                    <Box
-                      sx={{
-                        display: { xs: 'none', sm: 'flex' },
-                        flexDirection: 'column',
-                        alignItems: 'center',
-                        flexShrink: 0,
-                        mt: '6px',
-                      }}
-                    >
-                      <Box
-                        sx={{
-                          width: 22,
-                          height: 22,
-                          borderRadius: '50%',
-                          border: `3px solid ${dotColor}`,
-                          background: exp.current ? dotColor : '#0D0D1A',
-                          boxShadow: exp.current ? `0 0 16px ${dotColor}` : `0 0 8px ${dotColor}66`,
-                          zIndex: 1,
-                          flexShrink: 0,
-                          ml: '-10px',
-                        }}
-                      />
-                    </Box>
+            {experiences.map((exp, idx) => (
+              <RevealBox key={idx} delay={idx * 80}>
+                <Box sx={{ display: 'flex', gap: { xs: 0, sm: 4 }, alignItems: 'flex-start' }}>
 
-                    {/* Card */}
+                  {/* Dot */}
+                  <Box
+                    sx={{
+                      display: { xs: 'none', sm: 'flex' },
+                      alignItems: 'flex-start',
+                      flexShrink: 0,
+                      pt: '6px',
+                    }}
+                  >
                     <Box
-                      className="glass-card"
                       sx={{
-                        flex: 1,
-                        p: { xs: 3, md: 4 },
-                        border: exp.current
-                          ? '1px solid rgba(179,136,255,0.4)'
-                          : '1px solid rgba(103,80,164,0.2)',
-                        boxShadow: exp.current ? '0 0 40px rgba(103,80,164,0.15)' : 'none',
+                        width: 20,
+                        height: 20,
+                        borderRadius: '50%',
+                        border: `2px solid ${exp.accentColor}`,
+                        background: exp.current ? exp.accentColor : 'var(--bg)',
+                        boxShadow: exp.current
+                          ? `0 0 20px ${exp.accentColor}80`
+                          : `0 0 8px ${exp.accentColor}44`,
+                        ml: '-9px',
+                        flexShrink: 0,
+                        zIndex: 1,
+                        position: 'relative',
+                        transition: 'box-shadow 0.3s ease',
                       }}
-                    >
-                      {/* Top row */}
-                      <Grid container spacing={2} sx={{ mb: 2.5 }} component="div">
-                        <Grid size={{ xs: 12, sm: 8 }}>
-                          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, flexWrap: 'wrap', mb: 0.75 }}>
-                            <Typography
-                              variant="h5"
+                    />
+                  </Box>
+
+                  {/* Card */}
+                  <Box
+                    className="glass-card"
+                    sx={{
+                      flex: 1,
+                      p: { xs: 3, md: 4 },
+                      borderLeft: `3px solid ${exp.accentColor} !important`,
+                      boxShadow: exp.current
+                        ? `0 0 0 1px ${exp.accentColor}22, 0 32px 64px rgba(0,0,0,0.35)`
+                        : 'none',
+                    }}
+                  >
+                    <Grid container spacing={2} component="div" sx={{ mb: 3 }}>
+                      {/* Left: role + company */}
+                      <Grid size={{ xs: 12, sm: 8 }}>
+                        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, flexWrap: 'wrap', mb: 0.75 }}>
+                          <Typography
+                            variant="h5"
+                            sx={{
+                              color: 'var(--text-primary)',
+                              fontFamily: '"Clash Display", sans-serif',
+                              fontWeight: 600,
+                              fontSize: { xs: '1rem', md: '1.15rem' },
+                              letterSpacing: '-0.01em',
+                            }}
+                          >
+                            {exp.role}
+                          </Typography>
+                          {exp.current && (
+                            <Box
                               sx={{
-                                color: '#E6E1E5',
-                                fontWeight: 700,
-                                fontSize: { xs: '1rem', md: '1.2rem' },
+                                display: 'inline-flex',
+                                alignItems: 'center',
+                                gap: 0.75,
+                                px: 1.25,
+                                py: 0.4,
+                                borderRadius: '6px',
+                                background: 'rgba(255,77,109,0.1)',
+                                border: '1px solid rgba(255,77,109,0.3)',
+                                fontFamily: '"Fira Code", monospace',
+                                fontSize: '0.65rem',
+                                color: '#FF4D6D',
+                                letterSpacing: '0.05em',
                               }}
                             >
-                              {exp.role}
-                            </Typography>
-                            {exp.current && (
-                              <Chip
-                                label="Current"
-                                size="small"
-                                sx={{
-                                  bgcolor: 'rgba(103,80,164,0.2)',
-                                  color: '#B388FF',
-                                  border: '1px solid rgba(179,136,255,0.4)',
-                                  fontFamily: '"JetBrains Mono", monospace',
-                                  fontSize: '0.7rem',
-                                  height: 22,
-                                  animation: 'cursorBlink 2s ease-in-out infinite',
-                                }}
-                              />
-                            )}
-                          </Box>
-                          <Typography
-                            sx={{
-                              color: '#B388FF',
-                              fontWeight: 600,
-                              fontSize: '0.95rem',
-                              mb: 0.5,
-                            }}
-                          >
-                            {exp.company}
-                          </Typography>
-                        </Grid>
-                        <Grid size={{ xs: 12, sm: 4 }} sx={{ textAlign: { xs: 'left', sm: 'right' } }}>
-                          <Typography
-                            sx={{
-                              fontFamily: '"JetBrains Mono", monospace',
-                              fontSize: '0.8rem',
-                              color: '#938F99',
-                              mb: 0.75,
-                            }}
-                          >
-                            {exp.period}
-                          </Typography>
-                          <Chip
-                            label={exp.domain}
-                            size="small"
-                            sx={{
-                              bgcolor: `${domainColors[exp.domain]}15`,
-                              color: domainColors[exp.domain] || '#B388FF',
-                              border: `1px solid ${domainColors[exp.domain]}40`,
-                              fontFamily: '"JetBrains Mono", monospace',
-                              fontSize: '0.72rem',
-                              height: 24,
-                            }}
-                          />
-                        </Grid>
-                      </Grid>
-
-                      {/* Award badge */}
-                      {exp.award && (
-                        <Box
+                              <Box className="status-dot" sx={{ width: '5px !important', height: '5px !important' }} />
+                              Current
+                            </Box>
+                          )}
+                        </Box>
+                        <Typography
                           sx={{
-                            display: 'inline-flex',
-                            alignItems: 'center',
-                            gap: 0.75,
-                            px: 1.5,
-                            py: 0.5,
-                            mb: 2.5,
-                            borderRadius: '8px',
-                            background: 'rgba(255,193,7,0.08)',
-                            border: '1px solid rgba(255,193,7,0.25)',
+                            color: exp.accentColor,
+                            fontWeight: 600,
+                            fontSize: '0.9rem',
+                            mb: 0.25,
                           }}
                         >
-                          <WorkspacePremiumIcon sx={{ color: '#FFC107', fontSize: 16 }} />
-                          <Typography
+                          {exp.company}
+                        </Typography>
+                      </Grid>
+
+                      {/* Right: period + domain */}
+                      <Grid size={{ xs: 12, sm: 4 }} sx={{ textAlign: { xs: 'left', sm: 'right' } }}>
+                        <Typography
+                          sx={{
+                            fontFamily: '"Fira Code", monospace',
+                            fontSize: '0.75rem',
+                            color: 'var(--text-muted)',
+                            mb: 1,
+                          }}
+                        >
+                          {exp.period}
+                        </Typography>
+                        <Box
+                          component="span"
+                          sx={{
+                            display: 'inline-flex',
+                            px: 1.25,
+                            py: 0.35,
+                            borderRadius: '5px',
+                            fontFamily: '"Fira Code", monospace',
+                            fontSize: '0.68rem',
+                            background: `${exp.accentColor}12`,
+                            color: exp.accentColor,
+                            border: `1px solid ${exp.accentColor}28`,
+                          }}
+                        >
+                          {exp.domain}
+                        </Box>
+                      </Grid>
+                    </Grid>
+
+                    {/* Award */}
+                    {exp.award && (
+                      <Box className="award-badge" sx={{ mb: 3 }}>
+                        <WorkspacePremiumIcon sx={{ fontSize: 14, color: 'var(--amber)' }} />
+                        {exp.award}
+                      </Box>
+                    )}
+
+                    {/* Highlights */}
+                    <Box component="ul" sx={{ pl: 0, m: 0, listStyle: 'none', mb: 3 }}>
+                      {exp.highlights.map((h, hi) => (
+                        <Box
+                          component="li"
+                          key={hi}
+                          sx={{
+                            display: 'flex',
+                            gap: 1.5,
+                            mb: 1.5,
+                            '&:last-child': { mb: 0 },
+                          }}
+                        >
+                          <Box
+                            component="span"
                             sx={{
-                              color: '#FFC107',
-                              fontSize: '0.78rem',
-                              fontWeight: 600,
-                              fontFamily: '"Space Grotesk", sans-serif',
+                              color: exp.accentColor,
+                              fontWeight: 700,
+                              flexShrink: 0,
+                              fontSize: '0.85rem',
+                              mt: '3px',
+                              lineHeight: 1.6,
                             }}
                           >
-                            {exp.award}
+                            ›
+                          </Box>
+                          <Typography sx={{ color: 'var(--text-muted)', fontSize: '0.88rem', lineHeight: 1.75 }}>
+                            {h}
                           </Typography>
                         </Box>
-                      )}
+                      ))}
+                    </Box>
 
-                      {/* Highlights */}
-                      <Box component="ul" sx={{ pl: 0, m: 0, listStyle: 'none', mb: 3 }}>
-                        {exp.highlights.map((h, hi) => (
-                          <Box
-                            component="li"
-                            key={hi}
-                            sx={{
-                              display: 'flex',
-                              gap: 1.5,
-                              mb: 1.5,
-                              '&:last-child': { mb: 0 },
-                            }}
-                          >
-                            <Box
-                              component="span"
-                              sx={{
-                                color: '#6750A4',
-                                fontWeight: 700,
-                                flexShrink: 0,
-                                fontSize: '1rem',
-                                mt: '2px',
-                              }}
-                            >
-                              ▸
-                            </Box>
-                            <Typography sx={{ color: '#938F99', fontSize: '0.9rem', lineHeight: 1.7 }}>
-                              {h}
-                            </Typography>
-                          </Box>
-                        ))}
-                      </Box>
-
-                      {/* Tech chips */}
-                      <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
-                        {exp.tech.map((t) => (
-                          <Chip
-                            key={t}
-                            label={t}
-                            size="small"
-                            sx={{
-                              fontFamily: '"JetBrains Mono", monospace',
-                              fontSize: '0.72rem',
-                              bgcolor: 'rgba(103,80,164,0.08)',
-                              color: '#B388FF',
-                              border: '1px solid rgba(103,80,164,0.25)',
-                              height: 24,
-                              '&:hover': {
-                                bgcolor: 'rgba(103,80,164,0.2)',
-                                border: '1px solid rgba(103,80,164,0.5)',
-                              },
-                              transition: 'all 0.2s ease',
-                            }}
-                          />
-                        ))}
-                      </Box>
+                    {/* Tech tags */}
+                    <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.75 }}>
+                      {exp.tech.map((t) => (
+                        <Box
+                          key={t}
+                          component="span"
+                          sx={{
+                            display: 'inline-flex',
+                            px: 1.25,
+                            py: 0.4,
+                            borderRadius: '4px',
+                            fontFamily: '"Fira Code", monospace',
+                            fontSize: '0.68rem',
+                            background: 'rgba(0,245,212,0.07)',
+                            color: '#00F5D4',
+                            border: '1px solid rgba(0,245,212,0.18)',
+                            transition: 'all 0.18s ease',
+                            '&:hover': {
+                              background: 'rgba(0,245,212,0.14)',
+                              border: '1px solid rgba(0,245,212,0.38)',
+                            },
+                          }}
+                        >
+                          {t}
+                        </Box>
+                      ))}
                     </Box>
                   </Box>
-                </RevealBox>
-              );
-            })}
+                </Box>
+              </RevealBox>
+            ))}
           </Box>
         </Box>
 
-        {/* Education */}
+        {/* ── Education ── */}
         <RevealBox delay={100}>
-          <Box sx={{ mt: { xs: 8, md: 12 } }}>
-            <Typography
-              variant="overline"
-              sx={{ color: '#6750A4', letterSpacing: '0.2em', display: 'block', mb: 4 }}
-            >
-              Education
-            </Typography>
+          <Box sx={{ mt: { xs: 10, md: 14 } }}>
+            <Box className="section-label" sx={{ mb: 4 }}>Education</Box>
             <Box
               className="glass-card"
-              sx={{ p: { xs: 3, md: 4 }, display: 'flex', alignItems: 'center', gap: 3, flexWrap: 'wrap' }}
+              sx={{
+                p: { xs: 3, md: 4 },
+                display: 'flex',
+                alignItems: 'center',
+                gap: 3,
+                flexWrap: 'wrap',
+                borderLeft: '3px solid #6C63FF !important',
+              }}
             >
               <Box
                 sx={{
-                  width: 56, height: 56, borderRadius: '14px',
-                  background: 'linear-gradient(135deg, #6750A4, #B388FF)',
-                  display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  fontSize: '1.5rem', flexShrink: 0,
+                  width: 56,
+                  height: 56,
+                  borderRadius: '12px',
+                  background: 'linear-gradient(135deg, #6C63FF, #FF4D6D)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  fontSize: '1.5rem',
+                  flexShrink: 0,
                 }}
               >
                 🎓
               </Box>
               <Box>
-                <Typography sx={{ color: '#E6E1E5', fontWeight: 700, fontSize: '1.05rem', mb: 0.25 }}>
+                <Typography
+                  sx={{
+                    color: 'var(--text-primary)',
+                    fontFamily: '"Clash Display", sans-serif',
+                    fontWeight: 600,
+                    fontSize: '1.1rem',
+                    mb: 0.5,
+                  }}
+                >
                   Master of Computer Applications (MCA)
                 </Typography>
-                <Typography sx={{ color: '#B388FF', fontWeight: 600, fontSize: '0.9rem', mb: 0.25 }}>
+                <Typography
+                  sx={{
+                    color: '#6C63FF',
+                    fontWeight: 600,
+                    fontSize: '0.9rem',
+                    mb: 0.5,
+                  }}
+                >
                   Nirma University, Ahmedabad, India
                 </Typography>
-                <Typography sx={{ color: '#938F99', fontFamily: '"JetBrains Mono", monospace', fontSize: '0.8rem' }}>
+                <Typography
+                  sx={{
+                    fontFamily: '"Fira Code", monospace',
+                    fontSize: '0.75rem',
+                    color: 'var(--text-muted)',
+                  }}
+                >
                   2010 – 2013
                 </Typography>
               </Box>

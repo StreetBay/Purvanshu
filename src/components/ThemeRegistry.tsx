@@ -7,89 +7,115 @@ const theme = createTheme({
   palette: {
     mode: 'dark',
     primary: {
-      main: '#B388FF',
-      light: '#D7B8FF',
-      dark: '#6750A4',
+      main: '#FF4D6D',
+      light: '#FF8E9E',
+      dark: '#CC2A48',
       contrastText: '#ffffff',
     },
     secondary: {
-      main: '#7C4DFF',
-      light: '#B388FF',
-      dark: '#4A148C',
+      main: '#00F5D4',
+      light: '#6FFFEA',
+      dark: '#00B8A9',
+      contrastText: '#06060f',
     },
     background: {
-      default: '#0D0D1A',
-      paper: '#1E1B24',
+      default: '#06060f',
+      paper: '#111124',
     },
     text: {
-      primary: '#E6E1E5',
-      secondary: '#938F99',
+      primary: '#F2F2FF',
+      secondary: '#7F8CAD',
     },
-    divider: 'rgba(103, 80, 164, 0.2)',
+    divider: 'rgba(255,255,255,0.07)',
+    error:   { main: '#FF4D6D' },
+    success: { main: '#22c55e' },
   },
   typography: {
-    fontFamily: '"Space Grotesk", "Inter", "Helvetica", "Arial", sans-serif',
+    fontFamily: '"Satoshi", "Inter", "Helvetica", "Arial", sans-serif',
     h1: {
+      fontFamily: '"Clash Display", "Satoshi", sans-serif',
       fontWeight: 700,
       letterSpacing: '-0.03em',
-      lineHeight: 1.1,
+      lineHeight: 1.05,
     },
     h2: {
+      fontFamily: '"Clash Display", "Satoshi", sans-serif',
       fontWeight: 700,
-      letterSpacing: '-0.02em',
-      lineHeight: 1.15,
+      letterSpacing: '-0.025em',
+      lineHeight: 1.1,
     },
     h3: {
+      fontFamily: '"Clash Display", "Satoshi", sans-serif',
       fontWeight: 600,
-      letterSpacing: '-0.01em',
+      letterSpacing: '-0.02em',
     },
-    h4: { fontWeight: 600 },
-    h5: { fontWeight: 600 },
-    h6: { fontWeight: 500 },
+    h4: {
+      fontFamily: '"Clash Display", "Satoshi", sans-serif',
+      fontWeight: 600,
+      letterSpacing: '-0.015em',
+    },
+    h5: {
+      fontFamily: '"Clash Display", "Satoshi", sans-serif',
+      fontWeight: 600,
+    },
+    h6: {
+      fontFamily: '"Clash Display", "Satoshi", sans-serif',
+      fontWeight: 500,
+    },
     body1: {
-      fontFamily: '"Inter", sans-serif',
-      lineHeight: 1.7,
+      fontFamily: '"Satoshi", "Inter", sans-serif',
+      lineHeight: 1.75,
     },
     body2: {
-      fontFamily: '"Inter", sans-serif',
+      fontFamily: '"Satoshi", "Inter", sans-serif',
+      lineHeight: 1.6,
     },
     button: {
       textTransform: 'none',
       fontWeight: 600,
-      fontFamily: '"Space Grotesk", sans-serif',
+      fontFamily: '"Satoshi", sans-serif',
+      letterSpacing: '0.01em',
     },
     overline: {
-      fontFamily: '"JetBrains Mono", monospace',
-      letterSpacing: '0.15em',
-    }
+      fontFamily: '"Fira Code", "JetBrains Mono", monospace',
+      letterSpacing: '0.18em',
+      fontSize: '0.7rem',
+    },
+    caption: {
+      fontFamily: '"Fira Code", "JetBrains Mono", monospace',
+    },
   },
   shape: {
-    borderRadius: 16,
+    borderRadius: 12,
   },
   components: {
     MuiButton: {
       styleOverrides: {
         root: {
-          padding: '10px 28px',
-          borderRadius: '100px',
+          padding: '11px 26px',
+          borderRadius: '8px',
           fontWeight: 600,
+          fontSize: '0.9rem',
+          transition: 'all 0.18s cubic-bezier(0.16, 1, 0.3, 1)',
         },
         contained: {
-          background: 'linear-gradient(135deg, #6750A4, #B388FF)',
+          background: 'linear-gradient(135deg, #FF4D6D, #FF8E53)',
           color: '#fff',
-          boxShadow: '0 4px 20px rgba(103, 80, 164, 0.4)',
+          boxShadow: '0 4px 20px rgba(255,77,109,0.35)',
           '&:hover': {
-            boxShadow: '0 6px 30px rgba(103, 80, 164, 0.7)',
-            background: 'linear-gradient(135deg, #7A60B6, #C9A8FF)',
+            boxShadow: '0 8px 32px rgba(255,77,109,0.5)',
+            transform: 'translateY(-2px)',
+            background: 'linear-gradient(135deg, #ff6080, #FF9B65)',
           },
         },
         outlined: {
-          borderColor: 'rgba(103, 80, 164, 0.5)',
-          color: '#B388FF',
+          borderColor: 'rgba(255,255,255,0.12)',
+          color: '#F2F2FF',
           '&:hover': {
-            borderColor: '#B388FF',
-            background: 'rgba(103, 80, 164, 0.1)',
-            boxShadow: '0 0 20px rgba(179, 136, 255, 0.2)',
+            borderColor: '#FF4D6D',
+            color: '#FF4D6D',
+            background: 'rgba(255,77,109,0.06)',
+            boxShadow: '0 0 16px rgba(255,77,109,0.2)',
           },
         },
       },
@@ -97,15 +123,15 @@ const theme = createTheme({
     MuiCard: {
       styleOverrides: {
         root: {
-          background: 'rgba(30, 27, 36, 0.6)',
-          backdropFilter: 'blur(16px)',
-          border: '1px solid rgba(103, 80, 164, 0.2)',
-          borderRadius: '20px',
+          background: '#111124',
+          border: '1px solid rgba(255,255,255,0.07)',
+          borderRadius: '16px',
           boxShadow: 'none',
-          transition: 'border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease',
+          transition: 'border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease',
           '&:hover': {
-            borderColor: 'rgba(103, 80, 164, 0.5)',
-            boxShadow: '0 0 40px rgba(103, 80, 164, 0.2)',
+            borderColor: 'rgba(255,77,109,0.25)',
+            boxShadow: '0 0 0 1px rgba(255,77,109,0.12), 0 24px 48px rgba(0,0,0,0.4)',
+            transform: 'translateY(-3px)',
           },
         },
       },
@@ -113,18 +139,20 @@ const theme = createTheme({
     MuiChip: {
       styleOverrides: {
         root: {
-          fontFamily: '"JetBrains Mono", monospace',
-          fontSize: '0.8rem',
-          borderRadius: '100px',
+          fontFamily: '"Fira Code", monospace',
+          fontSize: '0.75rem',
+          borderRadius: '6px',
+          height: '26px',
         },
       },
     },
     MuiAppBar: {
       styleOverrides: {
         root: {
-          background: 'rgba(13, 13, 26, 0.85)',
+          background: 'rgba(6,6,15,0.85)',
           backdropFilter: 'blur(20px)',
-          borderBottom: '1px solid rgba(103, 80, 164, 0.15)',
+          WebkitBackdropFilter: 'blur(20px)',
+          borderBottom: '1px solid rgba(255,255,255,0.06)',
           boxShadow: 'none',
         },
       },
@@ -133,17 +161,26 @@ const theme = createTheme({
       styleOverrides: {
         root: {
           '& .MuiOutlinedInput-root': {
-            borderRadius: '12px',
-            background: 'rgba(30, 27, 36, 0.6)',
+            borderRadius: '10px',
+            background: 'rgba(255,255,255,0.02)',
+            fontFamily: '"Satoshi", sans-serif',
             '& fieldset': {
-              borderColor: 'rgba(103, 80, 164, 0.3)',
+              borderColor: 'rgba(255,255,255,0.1)',
             },
             '&:hover fieldset': {
-              borderColor: 'rgba(103, 80, 164, 0.6)',
+              borderColor: 'rgba(255,77,109,0.35)',
             },
             '&.Mui-focused fieldset': {
-              borderColor: '#B388FF',
+              borderColor: '#FF4D6D',
+              borderWidth: '1px',
             },
+          },
+          '& .MuiInputLabel-root': {
+            fontFamily: '"Satoshi", sans-serif',
+            color: '#7F8CAD',
+          },
+          '& .MuiInputLabel-root.Mui-focused': {
+            color: '#FF4D6D',
           },
         },
       },
@@ -151,7 +188,16 @@ const theme = createTheme({
     MuiDivider: {
       styleOverrides: {
         root: {
-          borderColor: 'rgba(103, 80, 164, 0.2)',
+          borderColor: 'rgba(255,255,255,0.07)',
+        },
+      },
+    },
+    MuiDrawer: {
+      styleOverrides: {
+        paper: {
+          background: 'rgba(6,6,15,0.98)',
+          backdropFilter: 'blur(24px)',
+          borderRight: '1px solid rgba(255,255,255,0.06)',
         },
       },
     },
